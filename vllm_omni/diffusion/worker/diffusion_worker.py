@@ -448,8 +448,6 @@ def _vae_tile_runtime_of(worker: Any) -> VaeTileRuntime:
     runtime = state.get("_vae_tile_runtime")
     if runtime is None:
         runtime = VaeTileRuntime()
-        # Asynchronous output / D2H copies hold no lease; drain them after the
-        # gate closes so a preparation window starts with an idle device.
         runtime.add_drain_hook(lambda: worker.synchronize_device())
         state["_vae_tile_runtime"] = runtime
     return runtime
@@ -924,7 +922,6 @@ class DiffusionWorker:
             detach=detach_shared_model,
         )
 
-        # RFC #10537 PR4: optional Hunyuan VaeTileRunner after weights are on-device.
         if load_format != "dummy":
             from vllm_omni.diffusion.vae_tile_serving import setup_hunyuan_vae_tile_runner
 
@@ -1202,8 +1199,6 @@ class DiffusionWorker:
         typed_init_info = engine.parse_init_info(init_info)
         engine.init_transfer_engine(typed_init_info)
 
-    # ---- VAE tile runner lifecycle (RFC #10537) ---------------------------
-
     def register_vae_tile_runner(self, runner: Any, examples: Callable[[], Any]) -> None:
         """Register a ``VaeTileRunner`` with the bounded examples used to prepare it."""
         _vae_tile_runtime_of(self).register(runner, examples)
@@ -1243,7 +1238,6 @@ class DiffusionWorker:
             )
         if update_id is not None and (not isinstance(update_id, str) or not update_id.strip()):
             raise ValueError("update_id must be a non-empty string")
-        # Block admission and drain active tile leases before any weight write.
         self._begin_vae_tile_weight_mutation("weight_update")
         try:
             if update_id is not None:

@@ -27,11 +27,8 @@ from vllm_omni.platforms import current_omni_platform
 
 logger = init_logger(__name__)
 
-# Hold back a slice of free memory for denoise activations / other resident work
-# that is not yet subtracted from the free-memory snapshot after model load.
-DEFAULT_BUDGET_RESERVE_BYTES = 1 * 1024 * 1024 * 1024  # 1 GiB
-# Downstream packing / gather / merge headroom included in M_bound (RFC probe).
-DEFAULT_PEAK_HEADROOM_BYTES = 1 * 1024 * 1024 * 1024  # 1 GiB
+DEFAULT_BUDGET_RESERVE_BYTES = 1 * 1024 * 1024 * 1024
+DEFAULT_PEAK_HEADROOM_BYTES = 1 * 1024 * 1024 * 1024
 
 
 def vae_tile_runner_requested(od_config: Any) -> bool:
@@ -58,8 +55,6 @@ def _example_latent_hw(od_config: Any, vae: DistributedAutoencoderKLHunyuan) -> 
         h = additional.get("diffusion_kv_profile_height")
         w = additional.get("diffusion_kv_profile_width")
         if isinstance(h, int) and isinstance(w, int) and h > 0 and w > 0:
-            # Image size → latent size for Hunyuan ffactor_spatial=16 typical; fall
-            # back to treating the values as already-latent if they look small.
             ffactor = int(getattr(getattr(vae, "config", None), "ffactor_spatial", 16) or 16)
             if h >= 64 and w >= 64:
                 return max(1, h // ffactor), max(1, w // ffactor)
@@ -71,7 +66,6 @@ def _example_latent_hw(od_config: Any, vae: DistributedAutoencoderKLHunyuan) -> 
         side = max(1, max_px // ffactor)
         return side, side
 
-    # Match the component-test latent that produces mixed edge/full tiles.
     tile = int(getattr(vae, "tile_latent_min_size", 8) or 8)
     return max(tile * 2, 16), max(tile * 2, 16)
 
@@ -91,7 +85,6 @@ def build_hunyuan_example_tiles(
     z = torch.zeros(1, channels, 1, h, w, device=device, dtype=dtype)
     tasks, _grid = vae.tile_split(z)
     if world_size > 1 and hasattr(vae, "distributed_executor") and vae.distributed_executor is not None:
-        # Prefer the executor's balance so local_work_cap matches P>1 serving.
         balance = getattr(vae.distributed_executor, "_balance_tasks", None)
         if callable(balance):
             assigned = balance(tasks, world_size)
@@ -144,7 +137,6 @@ def setup_hunyuan_vae_tile_runner(worker: Any) -> dict[str, Any] | None:
         logger.warning("vae_tile_graph ignored because enforce_eager=True")
         enable_graph = False
 
-    # NPU: K>1 combined with N>1 is not combination-qualified by default.
     concurrent_safe = True
     if device.type == "npu" and batch_size > 1:
         concurrent_safe = False
@@ -154,8 +146,6 @@ def setup_hunyuan_vae_tile_runner(worker: Any) -> dict[str, Any] | None:
         max_streams=DEFAULT_QUALIFIED_STREAM_CAP,
         enable_graph=enable_graph,
     )
-    # Match decoder weight dtype: do not force fp16 autocast on float32 weights
-    # (that would diverge from native tile_exec and break quality gates).
     weight_dtype = next(vae.decoder.parameters()).dtype
     autocast_dtype = weight_dtype if weight_dtype in (torch.float16, torch.bfloat16) else None
     runner = VaeTileRunner(

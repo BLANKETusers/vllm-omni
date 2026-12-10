@@ -55,8 +55,6 @@ class NpuVaeTileBackend:
         max_streams: int = DEFAULT_QUALIFIED_STREAM_CAP,
         enable_graph: bool = False,
         warmup_iters: int = 2,
-        # MiniMax NPU path historically rejected K>1 together with N>1; keep the
-        # gate explicit until a combination-specific acceptance passes.
         allow_batch_and_streams: bool = False,
     ) -> None:
         self.device = torch.device(device)
@@ -254,6 +252,5 @@ class NpuVaeTileBackend:
                 static_output = decode(static_input)
             graph.replay()
             stream.synchronize()
-        # NPU pool accounting differs by CANN build; fall back to I/O bytes.
         resident = static_input.untyped_storage().nbytes() + static_output.untyped_storage().nbytes()
         return _NpuGraphReplica(graph, static_input, static_output, resident)

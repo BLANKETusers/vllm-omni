@@ -220,8 +220,6 @@ class VaeTileRuntime:
     ) -> None:
         self.gate = gate or DeviceSubmissionGate()
         self.generation = generation
-        # Per-replica conservative margin applied to measured costs. The defaults
-        # are experimental (RFC bounded-N probe) and need per-backend qualification.
         self.margin_ratio = margin_ratio
         self.margin_bytes = margin_bytes
         self.budget: VaeTileBudget | None = None
@@ -230,8 +228,6 @@ class VaeTileRuntime:
         self._lock = threading.Lock()
         self._mutation: tuple[GateClosure, str] | None = None
         self.last_prepare: dict[str, Any] = {}
-
-    # ---- configuration -------------------------------------------------
 
     def set_budget(self, budget: VaeTileBudget) -> None:
         """Set the per-device runner budget (after other resident work is reserved)."""
@@ -259,13 +255,9 @@ class VaeTileRuntime:
         if entry is not None:
             entry.runner.close()
 
-    # ---- submission ----------------------------------------------------
-
     def submission(self):
         """Lease for any device submitter (inference, copies, tile runner)."""
         return self.gate.lease()
-
-    # ---- preparation ---------------------------------------------------
 
     def prepare(self, *, timeout: float | None = DEFAULT_DRAIN_TIMEOUT_S) -> dict[str, Any]:
         """Prepare every registered runner inside one authorized window.
@@ -298,8 +290,6 @@ class VaeTileRuntime:
                     prepared[name] = report.as_dict()
         self.last_prepare = {"generation": self.generation, "prepared": prepared, "failed": failed}
         return self.last_prepare
-
-    # ---- weight lifecycle ----------------------------------------------
 
     def begin_weight_mutation(self, reason: str, *, timeout: float | None = DEFAULT_DRAIN_TIMEOUT_S) -> GateClosure:
         """Block admission and drain active leases before weights change.
@@ -335,7 +325,7 @@ class VaeTileRuntime:
             for entry in entries:
                 try:
                     entry.runner.invalidate(reason, self.generation)
-                except BaseException as exc:  # keep invalidating the rest
+                except BaseException as exc:
                     errors.append(exc)
             if errors:
                 raise errors[0]

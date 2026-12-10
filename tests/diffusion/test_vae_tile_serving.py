@@ -61,7 +61,9 @@ def test_vae_tile_runner_requested_defaults_off():
 def test_vae_tile_runner_requested_when_k_or_graph():
     assert vae_tile_runner_requested(OmniDiffusionConfig(model="x", vae_use_tiling=True, vae_tile_batch_size=4))
     assert vae_tile_runner_requested(OmniDiffusionConfig(model="x", vae_use_tiling=True, vae_tile_graph=True))
-    assert not vae_tile_runner_requested(SimpleNamespace(vae_use_tiling=False, vae_tile_batch_size=4, vae_tile_graph=False))
+    assert not vae_tile_runner_requested(
+        SimpleNamespace(vae_use_tiling=False, vae_tile_batch_size=4, vae_tile_graph=False)
+    )
     with pytest.raises(ValueError, match="vae_use_tiling"):
         OmniDiffusionConfig(model="x", vae_use_tiling=False, vae_tile_batch_size=4)
 
@@ -141,7 +143,6 @@ def test_wire_register_prepare_contract(mocker: MockerFixture):
     assert runner.selected_n >= 1
     assert "prepared" in report
     assert _vae_tile_runtime_of(worker).has_runners
-    # Rank-local dispatch path: exec_many is runner.run once attached.
     assert runner.run is not None
     outs = runner.run(build_hunyuan_example_tiles(vae, worker.od_config, device=torch.device("cpu"))[0])
     assert len(outs) == 4

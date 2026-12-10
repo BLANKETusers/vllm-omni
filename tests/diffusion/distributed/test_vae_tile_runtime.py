@@ -64,9 +64,6 @@ def _wait_until(predicate, timeout=5.0):
     return False
 
 
-# ---- gate: block first, then drain -------------------------------------------
-
-
 def test_window_blocks_new_submitters_before_in_flight_work_drains():
     gate = DeviceSubmissionGate()
     release = threading.Event()
@@ -92,8 +89,6 @@ def test_window_blocks_new_submitters_before_in_flight_work_drains():
     t2 = threading.Thread(target=preparer)
     t2.start()
 
-    # The window is draining: it must already refuse new submitters, otherwise a
-    # drain alone would let competing work (e.g. D2H) slip in before capture.
     assert _wait_until(lambda: gate.closed_reason == "prepare")
     with pytest.raises(VaeTileGateClosedError):
         with gate.lease():
@@ -163,7 +158,6 @@ def test_drain_timeout_reopens_the_gate():
 
 
 def test_nested_lease_is_allowed_while_draining():
-    # The tile runner runs inside execute_model's lease on the same thread.
     gate = DeviceSubmissionGate()
     started = threading.Event()
     proceed = threading.Event()
@@ -173,7 +167,7 @@ def test_nested_lease_is_allowed_while_draining():
         with gate.lease():
             started.set()
             proceed.wait(5)
-            with gate.lease():  # nested while a closure is draining
+            with gate.lease():
                 result.append("nested_ok")
 
     def closer_fn():
@@ -208,9 +202,6 @@ def test_closure_cannot_overlap():
             gate.close("b")
 
 
-# ---- runtime: preparation -----------------------------------------------------
-
-
 def test_prepare_requires_a_runtime_assigned_budget():
     runtime = VaeTileRuntime()
     with pytest.raises(RuntimeError, match="budget"):
@@ -239,7 +230,6 @@ def test_prepare_measures_only_inside_the_exclusive_authorized_window():
     assert seen == {"gate": "vae_tile_prepare", "active": True, "competing_entered": False}
     assert report["prepared"]["rt"]["selected_n"] == 4
     assert report["failed"] == {}
-    # Revoked and reopened before requests are admitted.
     assert runtime.gate.closed_reason is None
     with runtime.submission():
         runner.run(_tiles(4))
@@ -274,9 +264,6 @@ def test_register_validates_generation_and_uniqueness():
         advanced.register(_runner(ControlledBackend(), identity="other"), lambda: [_tiles(1)])
 
 
-# ---- runtime: weight lifecycle ----------------------------------------------
-
-
 def test_weight_mutation_drains_active_run_before_invalidating():
     backend = ControlledBackend()
     started = threading.Event()
@@ -308,7 +295,6 @@ def test_weight_mutation_drains_active_run_before_invalidating():
 
     mutate_thread = threading.Thread(target=mutate)
     mutate_thread.start()
-    # Admission is blocked immediately, but nothing is invalidated while a lease is live.
     assert _wait_until(lambda: runtime.gate.closed_reason == "weight_update")
     with pytest.raises(VaeTileGateClosedError):
         runner.run(_tiles(1))
@@ -369,7 +355,6 @@ def test_mutation_across_calls_advances_even_if_the_write_failed():
         runner.run(_tiles(2))
     with pytest.raises(RuntimeError, match="already open"):
         runtime.begin_weight_mutation("other")
-    # A failed/aborted write may have changed weights; the generation still advances.
     assert runtime.end_weight_mutation(closure) == 1
     assert runner.generation == 1
     assert not runtime.mutation_open
@@ -398,10 +383,10 @@ def test_reprepare_after_generation_change_needs_a_new_authorized_window():
     assert runner.selected_n == 4
     with runtime.weight_mutation("wake_up"):
         pass
-    assert runner.selected_n == 1  # replay eligibility removed
+    assert runner.selected_n == 1
     runner.run(_tiles(4))
     assert runner.last_run["fallback_reason"] == "unprepared"
-    assert backend.measure_calls == 1  # serving never re-profiles
+    assert backend.measure_calls == 1
     runtime.prepare()
     assert runner.selected_n == 4
     assert backend.measure_calls == 2

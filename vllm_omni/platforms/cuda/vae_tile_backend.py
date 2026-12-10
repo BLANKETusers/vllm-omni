@@ -65,8 +65,6 @@ class CudaVaeTileBackend:
         self._last_capture_peak_bytes: int | None = None
         self._shared_bytes = 0
 
-    # ---- lifecycle -------------------------------------------------------
-
     def open(self, streams: int) -> None:
         if streams < 1 or streams > self.max_streams:
             raise ValueError(f"streams must be in [1, {self.max_streams}], got {streams}")
@@ -89,8 +87,6 @@ class CudaVaeTileBackend:
             stream.synchronize()
         torch.cuda.current_stream(self.device).synchronize()
 
-    # ---- preparation -----------------------------------------------------
-
     def measure_costs(
         self,
         representatives: Mapping[Hashable, torch.Tensor],
@@ -110,10 +106,6 @@ class CudaVaeTileBackend:
         stream = self._streams[0]
         stream.wait_stream(caller)
 
-        # Shared residency is whatever is already on the device for this decoder
-        # (weights). We do not re-measure weights here; the Worker budget already
-        # subtracts other resident work. Report 0 shared from the backend and
-        # let the runtime budget include weight residency separately.
         self._shared_bytes = 0
         signatures: dict[Hashable, SignatureCost] = {}
         with torch.cuda.device(self.device.index if self.device.index is not None else self.device):
@@ -168,8 +160,6 @@ class CudaVaeTileBackend:
     def last_capture_peak_bytes(self) -> int | None:
         return self._last_capture_peak_bytes
 
-    # ---- execution -------------------------------------------------------
-
     def submit(self, slot: int, decode: Callable[[torch.Tensor], torch.Tensor], packed: torch.Tensor) -> _CudaHandle:
         if not self._streams:
             raise RuntimeError("Backend has no open streams; call open() first")
@@ -191,7 +181,6 @@ class CudaVaeTileBackend:
                 replica = replicas[slot % len(replicas)]
                 replica.static_input.copy_(packed)
                 replica.graph.replay()
-                # Clone on the producing stream before the slot can be reused.
                 output = replica.static_output.clone()
             else:
                 output = decode(packed)
@@ -212,10 +201,7 @@ class CudaVaeTileBackend:
         try:
             handle.event.synchronize()
         except Exception:
-            # Best-effort drain of a failed unit; the runner will synchronize next.
             pass
-
-    # ---- internals -------------------------------------------------------
 
     def _ensure_at_least_one_stream(self) -> None:
         if not self._streams:
@@ -229,8 +215,6 @@ class CudaVaeTileBackend:
         stream: torch.cuda.Stream,
     ) -> tuple[int, int]:
         """Return (first_replica_bytes, additional_replica_bytes) for one signature."""
-        # Without a decode fn we can only bound by the packed input itself; that
-        # under-estimates workspace, so callers should pass decode for real budgets.
         if decode is None:
             nbytes = example.untyped_storage().nbytes()
             return nbytes, nbytes
@@ -244,10 +228,6 @@ class CudaVaeTileBackend:
             stream.synchronize()
             after_first = torch.accelerator.memory_allocated(self.device)
             first = max(0, after_first - before)
-            # A second decode on the same stream approximates an additional
-            # concurrent replica's steady incremental cost (allocator reuse may
-            # make this lower than first). Keep a floor of first//2 so admission
-            # never assumes free replicas.
             out2 = decode(example)
             stream.synchronize()
             after_second = torch.accelerator.memory_allocated(self.device)
@@ -269,8 +249,6 @@ class CudaVaeTileBackend:
                 del warm
             stream.synchronize()
             graph = torch.cuda.CUDAGraph()
-            # Omitting pool => independent graph-private pool. Concurrent
-            # replicas must not share a pool (MiniMax / RFC contract).
             with torch.cuda.graph(graph, stream=stream, capture_error_mode="global"):
                 static_output = decode(static_input)
             graph.replay()

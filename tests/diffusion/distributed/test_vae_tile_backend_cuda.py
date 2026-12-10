@@ -95,11 +95,9 @@ def test_eager_multi_stream_matches_serial_and_owns_outputs():
         assert torch.equal(got, oracle[tid])
         owned.append((tid, got.data_ptr(), got.detach().clone()))
 
-    # A second run must not mutate previously returned storage.
     second = dict(runner.run(tasks))
     for tid, ptr, snapshot in owned:
         assert torch.equal(snapshot, second[tid])
-        # Snapshot still equals the first returned tensor object contents.
         first = dict(outputs)[tid]
         assert first.data_ptr() == ptr
         assert torch.equal(first, snapshot)
@@ -225,7 +223,6 @@ def test_hunyuan_cuda_backend_matches_native_tiles(enable_graph: bool):
     native = {task.tile_id: vae.tile_exec(task).detach().clone() for task in tasks}
     for tid, expected in native.items():
         assert torch.allclose(run_out[tid], expected, rtol=1e-3, atol=1e-3)
-    # Retained outputs survive a second run.
     second = dict(runner.run(tasks))
     for tid, first in run_out.items():
         assert torch.equal(first, second[tid])
