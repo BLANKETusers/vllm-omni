@@ -1,0 +1,252 @@
+{
+  "commit": "a49bea9cb9a8f45e8232dba0d360403dedd2dbca",
+  "model": "random-initialized HunyuanImage-3.0 tiny decoder fixture _tiny_hunyuan_vae",
+  "dtype": "float32",
+  "seed": 0,
+  "input_shape": [
+    1,
+    16,
+    1,
+    8,
+    8
+  ],
+  "device": "NVIDIA L20X",
+  "torch": "2.14.0+cu130",
+  "cuda_version": "13.0",
+  "warmups": 2,
+  "measured_repeats": 3,
+  "tiles": 9,
+  "rtol": 0.001,
+  "atol": 0.001,
+  "cases": [
+    {
+      "k": 1,
+      "n": 1,
+      "graph": false,
+      "selected_n": 1,
+      "streams_used": 1,
+      "mode": "eager",
+      "graph_batches": 0,
+      "eager_batches": 9,
+      "capture_peak_bytes": null,
+      "comparisons": [
+        {
+          "max_abs_merged": 0.0,
+          "max_abs_tile": 0.0
+        },
+        {
+          "max_abs_merged": 0.0,
+          "max_abs_tile": 0.0
+        },
+        {
+          "max_abs_merged": 0.0,
+          "max_abs_tile": 0.0
+        }
+      ],
+      "runner_and_merge_ms": [
+        21.760013,
+        21.096411,
+        21.126364
+      ]
+    },
+    {
+      "k": 1,
+      "n": 2,
+      "graph": false,
+      "selected_n": 2,
+      "streams_used": 2,
+      "mode": "eager",
+      "graph_batches": 0,
+      "eager_batches": 9,
+      "capture_peak_bytes": null,
+      "comparisons": [
+        {
+          "max_abs_merged": 0.0,
+          "max_abs_tile": 0.0
+        },
+        {
+          "max_abs_merged": 0.0,
+          "max_abs_tile": 0.0
+        },
+        {
+          "max_abs_merged": 0.0,
+          "max_abs_tile": 0.0
+        }
+      ],
+      "runner_and_merge_ms": [
+        21.481282,
+        21.192658,
+        21.489306
+      ]
+    },
+    {
+      "k": 1,
+      "n": 4,
+      "graph": false,
+      "selected_n": 4,
+      "streams_used": 4,
+      "mode": "eager",
+      "graph_batches": 0,
+      "eager_batches": 9,
+      "capture_peak_bytes": null,
+      "comparisons": [
+        {
+          "max_abs_merged": 0.0,
+          "max_abs_tile": 0.0
+        },
+        {
+          "max_abs_merged": 0.0,
+          "max_abs_tile": 0.0
+        },
+        {
+          "max_abs_merged": 0.0,
+          "max_abs_tile": 0.0
+        }
+      ],
+      "runner_and_merge_ms": [
+        21.427474,
+        20.979434,
+        22.356551
+      ]
+    },
+    {
+      "k": 1,
+      "n": 2,
+      "graph": true,
+      "selected_n": 2,
+      "streams_used": 2,
+      "mode": "graph",
+      "graph_batches": 9,
+      "eager_batches": 0,
+      "capture_peak_bytes": 14707512,
+      "comparisons": [
+        {
+          "max_abs_merged": 0.0,
+          "max_abs_tile": 0.0
+        },
+        {
+          "max_abs_merged": 0.0,
+          "max_abs_tile": 0.0
+        },
+        {
+          "max_abs_merged": 0.0,
+          "max_abs_tile": 0.0
+        }
+      ],
+      "runner_and_merge_ms": [
+        3.556175,
+        3.549638,
+        3.667837
+      ]
+    },
+    {
+      "k": 2,
+      "n": 1,
+      "graph": false,
+      "selected_n": 1,
+      "streams_used": 1,
+      "mode": "eager",
+      "graph_batches": 0,
+      "eager_batches": 5,
+      "capture_peak_bytes": null,
+      "comparisons": [
+        {
+          "max_abs_merged": 0.0,
+          "max_abs_tile": 0.0
+        },
+        {
+          "max_abs_merged": 0.0,
+          "max_abs_tile": 0.0
+        },
+        {
+          "max_abs_merged": 0.0,
+          "max_abs_tile": 0.0
+        }
+      ],
+      "runner_and_merge_ms": [
+        12.937462,
+        14.213452,
+        12.865249
+      ]
+    },
+    {
+      "k": 2,
+      "n": 2,
+      "graph": false,
+      "selected_n": 2,
+      "streams_used": 2,
+      "mode": "eager",
+      "graph_batches": 0,
+      "eager_batches": 5,
+      "capture_peak_bytes": null,
+      "comparisons": [
+        {
+          "max_abs_merged": 0.0,
+          "max_abs_tile": 0.0
+        },
+        {
+          "max_abs_merged": 0.0,
+          "max_abs_tile": 0.0
+        },
+        {
+          "max_abs_merged": 0.0,
+          "max_abs_tile": 0.0
+        }
+      ],
+      "runner_and_merge_ms": [
+        13.152256,
+        12.805124,
+        12.704214
+      ]
+    },
+    {
+      "k": 2,
+      "n": 2,
+      "graph": true,
+      "selected_n": 2,
+      "streams_used": 2,
+      "mode": "graph",
+      "graph_batches": 5,
+      "eager_batches": 0,
+      "capture_peak_bytes": 10495784,
+      "comparisons": [
+        {
+          "max_abs_merged": 0.0,
+          "max_abs_tile": 0.0
+        },
+        {
+          "max_abs_merged": 0.0,
+          "max_abs_tile": 0.0
+        },
+        {
+          "max_abs_merged": 0.0,
+          "max_abs_tile": 0.0
+        }
+      ],
+      "runner_and_merge_ms": [
+        2.706748,
+        2.730206,
+        2.714872
+      ]
+    }
+  ],
+  "sha256": {
+    "conditioning_latent.npy": "687152dee3eb473f89da031fae4ad9c1670467d834f64160d4437bfa8eaa207c",
+    "k1-n1-g0.npy": "461f9aee9f2ed49212a2b3df224156f36e4ca2776939ad614077c0e995c03f80",
+    "k1-n1-g0.png": "40efa03ebcd3bb62bbfae099d24f748e2362b10c6dcad24b4c37dcc5047123ae",
+    "k1-n2-g0.npy": "461f9aee9f2ed49212a2b3df224156f36e4ca2776939ad614077c0e995c03f80",
+    "k1-n2-g0.png": "40efa03ebcd3bb62bbfae099d24f748e2362b10c6dcad24b4c37dcc5047123ae",
+    "k1-n2-g1.npy": "461f9aee9f2ed49212a2b3df224156f36e4ca2776939ad614077c0e995c03f80",
+    "k1-n2-g1.png": "40efa03ebcd3bb62bbfae099d24f748e2362b10c6dcad24b4c37dcc5047123ae",
+    "k1-n4-g0.npy": "461f9aee9f2ed49212a2b3df224156f36e4ca2776939ad614077c0e995c03f80",
+    "k1-n4-g0.png": "40efa03ebcd3bb62bbfae099d24f748e2362b10c6dcad24b4c37dcc5047123ae",
+    "k2-n1-g0.npy": "461f9aee9f2ed49212a2b3df224156f36e4ca2776939ad614077c0e995c03f80",
+    "k2-n1-g0.png": "40efa03ebcd3bb62bbfae099d24f748e2362b10c6dcad24b4c37dcc5047123ae",
+    "k2-n2-g0.npy": "461f9aee9f2ed49212a2b3df224156f36e4ca2776939ad614077c0e995c03f80",
+    "k2-n2-g0.png": "40efa03ebcd3bb62bbfae099d24f748e2362b10c6dcad24b4c37dcc5047123ae",
+    "k2-n2-g1.npy": "461f9aee9f2ed49212a2b3df224156f36e4ca2776939ad614077c0e995c03f80",
+    "k2-n2-g1.png": "40efa03ebcd3bb62bbfae099d24f748e2362b10c6dcad24b4c37dcc5047123ae",
+    "native.npy": "461f9aee9f2ed49212a2b3df224156f36e4ca2776939ad614077c0e995c03f80",
+    "native.png": "40efa03ebcd3bb62bbfae099d24f748e2362b10c6dcad24b4c37dcc5047123ae"
+  }
+}
