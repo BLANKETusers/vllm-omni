@@ -1,0 +1,296 @@
+{
+  "pr": "PR1#11495",
+  "kind": "pr1_style_eager_runner_vs_native",
+  "revision": "7fb3990e95c8c54577d2f99b7b5b37592aef66fa",
+  "hardware": "NVIDIA L20X",
+  "device": "cuda:0",
+  "torch": "2.14.0+cu130",
+  "seed": 0,
+  "input": {
+    "type": "randn_latent",
+    "shape": [
+      1,
+      16,
+      1,
+      8,
+      8
+    ],
+    "dtype": "torch.float32",
+    "note": "tiny Hunyuan component decoder; not full HunyuanImage-3.0 weights"
+  },
+  "timestamp_asia_shanghai": "2026-12-11 13:01:39 CST",
+  "command": "/data/z00896694/exp/omni-5pr-20261211/quality.py --mode pr1 --repo /data/z00896694/exp/omni-5pr-20261211/pr1 --out /data/z00896694/exp/omni-5pr-20261211/evidence/pr1",
+  "host": "dedicated-developjob-8gpu2-e0876-7556b5c666-z6wvs",
+  "cases": [
+    {
+      "K": 1,
+      "assert_close_1e4_1e5": true,
+      "vs_native_merged": {
+        "equal": true,
+        "allclose_1e3": true,
+        "mae": 0.0,
+        "max_abs": 0.0,
+        "finite_a": true,
+        "finite_b": true,
+        "shape_a": [
+          1,
+          3,
+          1,
+          16,
+          16
+        ],
+        "shape_b": [
+          1,
+          3,
+          1,
+          16,
+          16
+        ]
+      },
+      "spatial_tiled_decode_vs_native": {
+        "equal": true,
+        "allclose_1e3": true,
+        "mae": 0.0,
+        "max_abs": 0.0,
+        "finite_a": true,
+        "finite_b": true,
+        "shape_a": [
+          1,
+          3,
+          1,
+          16,
+          16
+        ],
+        "shape_b": [
+          1,
+          3,
+          1,
+          16,
+          16
+        ]
+      },
+      "runner_last_run": {
+        "tiles": 9,
+        "batch_size": 1,
+        "full_batches": 9,
+        "tail_batches": 0,
+        "eager_batches": 9,
+        "streams_used": 1,
+        "mode": "eager"
+      },
+      "claim_check": {
+        "K1_equals_native": true,
+        "Kgt1_finite": false
+      },
+      "images": {
+        "runner_merged": {
+          "path": "/data/z00896694/exp/omni-5pr-20261211/evidence/pr1/images/runner_merged_K1.png",
+          "shape": [
+            3,
+            16,
+            16
+          ],
+          "value_min": -0.7371881604194641,
+          "value_max": 0.5959727168083191,
+          "scale": 32
+        },
+        "spatial_tiled": {
+          "path": "/data/z00896694/exp/omni-5pr-20261211/evidence/pr1/images/spatial_tiled_K1.png",
+          "shape": [
+            3,
+            16,
+            16
+          ],
+          "value_min": -0.7371881604194641,
+          "value_max": 0.5959727168083191,
+          "scale": 32
+        }
+      }
+    },
+    {
+      "K": 2,
+      "assert_close_1e4_1e5": true,
+      "vs_native_merged": {
+        "equal": true,
+        "allclose_1e3": true,
+        "mae": 0.0,
+        "max_abs": 0.0,
+        "finite_a": true,
+        "finite_b": true,
+        "shape_a": [
+          1,
+          3,
+          1,
+          16,
+          16
+        ],
+        "shape_b": [
+          1,
+          3,
+          1,
+          16,
+          16
+        ]
+      },
+      "spatial_tiled_decode_vs_native": {
+        "equal": true,
+        "allclose_1e3": true,
+        "mae": 0.0,
+        "max_abs": 0.0,
+        "finite_a": true,
+        "finite_b": true,
+        "shape_a": [
+          1,
+          3,
+          1,
+          16,
+          16
+        ],
+        "shape_b": [
+          1,
+          3,
+          1,
+          16,
+          16
+        ]
+      },
+      "runner_last_run": {
+        "tiles": 9,
+        "batch_size": 2,
+        "full_batches": 4,
+        "tail_batches": 1,
+        "eager_batches": 5,
+        "streams_used": 1,
+        "mode": "eager"
+      },
+      "claim_check": {
+        "K1_equals_native": false,
+        "Kgt1_finite": true
+      },
+      "images": {
+        "runner_merged": {
+          "path": "/data/z00896694/exp/omni-5pr-20261211/evidence/pr1/images/runner_merged_K2.png",
+          "shape": [
+            3,
+            16,
+            16
+          ],
+          "value_min": -0.7371881604194641,
+          "value_max": 0.5959727168083191,
+          "scale": 32
+        },
+        "spatial_tiled": {
+          "path": "/data/z00896694/exp/omni-5pr-20261211/evidence/pr1/images/spatial_tiled_K2.png",
+          "shape": [
+            3,
+            16,
+            16
+          ],
+          "value_min": -0.7371881604194641,
+          "value_max": 0.5959727168083191,
+          "scale": 32
+        }
+      }
+    },
+    {
+      "K": 4,
+      "assert_close_1e4_1e5": true,
+      "vs_native_merged": {
+        "equal": true,
+        "allclose_1e3": true,
+        "mae": 0.0,
+        "max_abs": 0.0,
+        "finite_a": true,
+        "finite_b": true,
+        "shape_a": [
+          1,
+          3,
+          1,
+          16,
+          16
+        ],
+        "shape_b": [
+          1,
+          3,
+          1,
+          16,
+          16
+        ]
+      },
+      "spatial_tiled_decode_vs_native": {
+        "equal": true,
+        "allclose_1e3": true,
+        "mae": 0.0,
+        "max_abs": 0.0,
+        "finite_a": true,
+        "finite_b": true,
+        "shape_a": [
+          1,
+          3,
+          1,
+          16,
+          16
+        ],
+        "shape_b": [
+          1,
+          3,
+          1,
+          16,
+          16
+        ]
+      },
+      "runner_last_run": {
+        "tiles": 9,
+        "batch_size": 4,
+        "full_batches": 1,
+        "tail_batches": 3,
+        "eager_batches": 4,
+        "streams_used": 1,
+        "mode": "eager"
+      },
+      "claim_check": {
+        "K1_equals_native": false,
+        "Kgt1_finite": true
+      },
+      "images": {
+        "runner_merged": {
+          "path": "/data/z00896694/exp/omni-5pr-20261211/evidence/pr1/images/runner_merged_K4.png",
+          "shape": [
+            3,
+            16,
+            16
+          ],
+          "value_min": -0.7371881604194641,
+          "value_max": 0.5959727168083191,
+          "scale": 32
+        },
+        "spatial_tiled": {
+          "path": "/data/z00896694/exp/omni-5pr-20261211/evidence/pr1/images/spatial_tiled_K4.png",
+          "shape": [
+            3,
+            16,
+            16
+          ],
+          "value_min": -0.7371881604194641,
+          "value_max": 0.5959727168083191,
+          "scale": 32
+        }
+      }
+    }
+  ],
+  "images": {
+    "native_merged": {
+      "path": "/data/z00896694/exp/omni-5pr-20261211/evidence/pr1/images/native_merged.png",
+      "shape": [
+        3,
+        16,
+        16
+      ],
+      "value_min": -0.7371881604194641,
+      "value_max": 0.5959727168083191,
+      "scale": 32
+    },
+    "side_by_side_native_vs_K1": "/data/z00896694/exp/omni-5pr-20261211/evidence/pr1/images/side_by_side_native_vs_K1_x32.png",
+    "side_by_side_native_K2_K4": "/data/z00896694/exp/omni-5pr-20261211/evidence/pr1/images/side_by_side_native_K2_K4_x32.png"
+  }
+}
