@@ -1,0 +1,119 @@
+{
+  "all_recorded_outputs_exact": true,
+  "comparisons": {
+    "shared_vs_stock": {
+      "pairs": [
+        {
+          "pair": 1,
+          "baseline": "base1",
+          "candidate": "shared1",
+          "baseline_tps": 39.73158577980291,
+          "candidate_tps": 41.81964324144999,
+          "percent": 5.255409318971904,
+          "exact": true
+        },
+        {
+          "pair": 2,
+          "baseline": "base2",
+          "candidate": "shared2",
+          "baseline_tps": 40.24881702176994,
+          "candidate_tps": 37.81107269194838,
+          "percent": -6.05668566234635,
+          "exact": true
+        },
+        {
+          "pair": 3,
+          "baseline": "base3",
+          "candidate": "shared3",
+          "baseline_tps": 40.39348653535052,
+          "candidate_tps": 42.185693799164724,
+          "percent": 4.436871925491626,
+          "exact": true
+        }
+      ],
+      "median_baseline_tps": 40.24881702176994,
+      "median_candidate_tps": 41.81964324144999,
+      "ratio_of_medians_percent": 3.9027885436494048,
+      "median_paired_percent": 4.436871925491626,
+      "baseline_peak_to_peak_percent": 1.6445222605911485,
+      "minimum_gain_percent": 1.6445222605911485,
+      "qualified": false
+    },
+    "packed_vs_shared": {
+      "pairs": [
+        {
+          "pair": 1,
+          "baseline": "shared1",
+          "candidate": "packed1",
+          "baseline_tps": 41.81964324144999,
+          "candidate_tps": 44.51545354829935,
+          "percent": 6.44627762911516,
+          "exact": true
+        },
+        {
+          "pair": 2,
+          "baseline": "shared2",
+          "candidate": "packed2",
+          "baseline_tps": 37.81107269194838,
+          "candidate_tps": 43.68506097626963,
+          "percent": 15.535100874226382,
+          "exact": true
+        },
+        {
+          "pair": 3,
+          "baseline": "shared3",
+          "candidate": "packed3",
+          "baseline_tps": 42.185693799164724,
+          "candidate_tps": 43.47087674981594,
+          "percent": 3.0464900180844356,
+          "exact": true
+        }
+      ],
+      "median_baseline_tps": 41.81964324144999,
+      "median_candidate_tps": 43.68506097626963,
+      "ratio_of_medians_percent": 4.460625653952777,
+      "median_paired_percent": 6.44627762911516,
+      "baseline_peak_to_peak_percent": 10.460684903405367,
+      "minimum_gain_percent": 10.460684903405367,
+      "qualified": false
+    },
+    "packed_vs_stock": {
+      "pairs": [
+        {
+          "pair": 1,
+          "baseline": "base1",
+          "candidate": "packed1",
+          "baseline_tps": 39.73158577980291,
+          "candidate_tps": 44.51545354829935,
+          "percent": 12.040465223334373,
+          "exact": true
+        },
+        {
+          "pair": 2,
+          "baseline": "base2",
+          "candidate": "packed2",
+          "baseline_tps": 40.24881702176994,
+          "candidate_tps": 43.68506097626963,
+          "percent": 8.537502984599744,
+          "exact": true
+        },
+        {
+          "pair": 3,
+          "baseline": "base3",
+          "candidate": "packed3",
+          "baseline_tps": 40.39348653535052,
+          "candidate_tps": 43.47087674981594,
+          "percent": 7.618530803901358,
+          "exact": true
+        }
+      ],
+      "median_baseline_tps": 40.24881702176994,
+      "median_candidate_tps": 43.68506097626963,
+      "ratio_of_medians_percent": 8.537502984599744,
+      "median_paired_percent": 8.537502984599744,
+      "baseline_peak_to_peak_percent": 1.6445222605911485,
+      "minimum_gain_percent": 1.6445222605911485,
+      "qualified": true
+    }
+  }
+}

@@ -1,0 +1,26 @@
+c0ef58ae0e392e172b882590c01ca6ea0578dabd
+$A2_WORKSPACE/experiments/hunyuan3-ar-rsi/lossless-rsi/qa/test-deps/pytest_asyncio/plugin.py:299: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+..................                                                       [100%]
+=============================== warnings summary ===============================
+../../hunyuan3-ar-rsi/runtime/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13
+  $A2_WORKSPACE/experiments/hunyuan3-ar-rsi/runtime/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+    @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+
+../../hunyuan3-ar-rsi/runtime/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35
+  $A2_WORKSPACE/experiments/hunyuan3-ar-rsi/runtime/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+    @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+
+../../hunyuan3-ar-rsi/runtime/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49
+  $A2_WORKSPACE/experiments/hunyuan3-ar-rsi/runtime/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+    @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+
+../../vae-tile-rfc10537-a2/env034/venv/lib/python3.12/site-packages/torch/jit/_script.py:362: 14 warnings
+  $A2_WORKSPACE/experiments/vae-tile-rfc10537-a2/env034/venv/lib/python3.12/site-packages/torch/jit/_script.py:362: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--- Running Summary
+18 passed, 17 warnings in 3.71s

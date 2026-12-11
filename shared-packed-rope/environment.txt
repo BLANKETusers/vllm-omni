@@ -1,0 +1,12 @@
+vllm 0.34.0
+vllm-ascend 0.19.1rc2.dev3635+g19c063b54
+torch 2.10.0
+torch-npu 2.10.0.post7
+transformers 5.22.2
+numpy 2.3.5
+python 3.12.13 (main, Apr 14 2026, 14:26:08) [Clang 22.1.3 ]
+hardware architecture aarch64
+ascend_plugin_commit 19c063b5471f90e158e163d27c2e0cc54af1700e
+driver_version 25.5.0
+ascendhal_version 7.35.23
+batch_invariant_opp CANN 9.3.0

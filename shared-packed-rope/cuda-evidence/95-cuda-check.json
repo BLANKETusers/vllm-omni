@@ -1,0 +1,19 @@
+{
+  "arm": "95",
+  "gpu": "NVIDIA L20X",
+  "torch": "2.14.0+cu130",
+  "cells": {
+    "1_0_torch.bfloat16": true,
+    "1_0_torch.float16": true,
+    "1_0_torch.float32": true,
+    "1_1_torch.bfloat16": true,
+    "1_1_torch.float16": true,
+    "1_1_torch.float32": true,
+    "13_0_torch.bfloat16": true,
+    "13_0_torch.float16": true,
+    "13_0_torch.float32": true,
+    "13_1_torch.bfloat16": true,
+    "13_1_torch.float16": true,
+    "13_1_torch.float32": true
+  }
+}

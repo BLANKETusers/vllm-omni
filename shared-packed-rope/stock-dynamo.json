@@ -1,0 +1,12 @@
+{
+  "arm": "stock",
+  "backend": "eager",
+  "fullgraph": true,
+  "dynamic": true,
+  "bitwise_vs_eager": {
+    "1_False": true,
+    "1_True": true,
+    "13_False": true,
+    "13_True": true
+  }
+}
