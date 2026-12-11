@@ -18,7 +18,23 @@ Median 40.16 → 40.39 tokens/s (+0.57%). Baseline peak-to-peak spread 1.45%. Al
 
 The frozen acceptance gate requires exact tokens, three positive paired changes and a ratio-of-medians gain at least 2% that exceeds baseline peak-to-peak spread. This comparison **did not pass** that gate.
 
+## Direct routing added to shared and packed RoPE
+
+Baseline `c0ef58ae0e392e172b882590c01ca6ea0578dabd`. Candidate `df90a3543a52abc01a1921192a93e0dad57a97fc`.
+
+| Pair | Baseline tokens/s | Candidate tokens/s | Paired change |
+|---|---:|---:|---:|
+| 1 | 41.72 | 45.49 | +9.04% |
+| 2 | 43.64 | 46.16 | +5.79% |
+| 3 | 42.47 | 44.89 | +5.71% |
+
+Median 42.47 → 45.49 tokens/s (+7.12%). Baseline peak-to-peak spread 4.50%. All pairs positive: True. All 30 full eight-prompt batches and six held-out outputs match the independent A/A token IDs: True.
+
+The frozen acceptance gate requires exact tokens, three positive paired changes and a ratio-of-medians gain at least 2% that exceeds baseline peak-to-peak spread. This comparison **passed** that gate.
+
 CPU and Ascend each matched all expert IDs and every byte of the rounded FP32 combine weights across 108 operator cases and 62,010 token rows. The stacked child is exactly one commit atop the packed RoPE parent. Its patch and the standalone change have identical stable patch IDs (`5920269c6e80992e1bae61fea976ee4a63b2aba5`). The reported speed applies to this TP4 eager topology. In vLLM paths which dispatch full router logits between ranks, each token now carries 64 FP32 routing values instead of 16 packed values for top-8; those EP/PCP topologies were not measured.
+
+The [stacked commit bundle](reproduce/router-stacked.bundle) contains the exact measured child. With `c0ef58ae0e392e172b882590c01ca6ea0578dabd` already present, run `git fetch /absolute/path/to/router-stacked.bundle refs/heads/stack-router-candidate` and check that `git rev-parse FETCH_HEAD` reports `df90a3543a52abc01a1921192a93e0dad57a97fc`.
 
 ## Reproduce
 

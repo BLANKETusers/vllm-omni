@@ -1,0 +1,19 @@
+{
+  "source_sha256": "a436d13014f592947e0e4efd6ccf6a589e532e891db39826fbe4fda19033180a",
+  "effective_engine": {
+    "dtype": "torch.bfloat16",
+    "max_seq_len": "4096",
+    "tensor_parallel_size": "4",
+    "pipeline_parallel_size": "1",
+    "data_parallel_size": "1",
+    "enforce_eager": "True",
+    "decode_context_parallel_size": "1"
+  },
+  "logical_to_physical_devices": "0->4, 1->5, 2->6, 3->7",
+  "selected_worker_log_lines": [
+    "INFO 12-11 17:57:32 [vllm.py:1917] Cudagraph is disabled under eager mode",
+    "INFO 12-11 17:57:32 [platform.py:1400] Compilation disabled, using eager mode by default",
+    "INFO 12-11 18:00:25 [vllm.py:1917] Cudagraph is disabled under eager mode",
+    "INFO 12-11 18:00:26 [platform.py:1400] Compilation disabled, using eager mode by default"
+  ]
+}
