@@ -1,0 +1,15 @@
+{
+  "model": "tencent/HunyuanImage-3.0-Instruct",
+  "messages": [
+    {
+      "role": "user",
+      "content": "A red ceramic teapot beside a cream cup on a wooden table, daylight, photograph."
+    }
+  ],
+  "extra_body": {
+    "height": 1024,
+    "width": 1024,
+    "num_inference_steps": 1,
+    "seed": 34
+  }
+}

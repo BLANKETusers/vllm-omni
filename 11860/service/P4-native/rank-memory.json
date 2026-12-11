@@ -1,0 +1,307 @@
+{
+  "interval_seconds": 0.25,
+  "window": "request start/latency from same-host monotonic clock; measured requests exclude warmup",
+  "samples": 93,
+  "matched_measured_samples": 52,
+  "aggregation": "NVML bytes sampled; owned process sums are distinct from entire GPU usage",
+  "error": null,
+  "owner_pid": 967531,
+  "worker_rank_labels": {
+    "970895": "DiffusionWorker_TP0_EP0",
+    "970896": "DiffusionWorker_TP1_EP1",
+    "970897": "DiffusionWorker_TP2_EP2",
+    "970898": "DiffusionWorker_TP3_EP3"
+  },
+  "per_request": [
+    {
+      "request_index": 0,
+      "count": 9,
+      "peak": [
+        {
+          "logical_device": 0,
+          "physical_device": 0,
+          "device_sampled_peak_bytes": 53566570496,
+          "owned_processes_sampled_peak_bytes": 52923727872,
+          "worker_pid_sampled_peak_bytes": {
+            "970895": 52923727872
+          }
+        },
+        {
+          "logical_device": 1,
+          "physical_device": 1,
+          "device_sampled_peak_bytes": 52614463488,
+          "owned_processes_sampled_peak_bytes": 51967426560,
+          "worker_pid_sampled_peak_bytes": {
+            "970896": 51967426560
+          }
+        },
+        {
+          "logical_device": 2,
+          "physical_device": 3,
+          "device_sampled_peak_bytes": 52610269184,
+          "owned_processes_sampled_peak_bytes": 51967426560,
+          "worker_pid_sampled_peak_bytes": {
+            "970897": 51967426560
+          }
+        },
+        {
+          "logical_device": 3,
+          "physical_device": 5,
+          "device_sampled_peak_bytes": 52715126784,
+          "owned_processes_sampled_peak_bytes": 51967426560,
+          "worker_pid_sampled_peak_bytes": {
+            "970898": 51967426560
+          }
+        }
+      ]
+    },
+    {
+      "request_index": 1,
+      "count": 8,
+      "peak": [
+        {
+          "logical_device": 0,
+          "physical_device": 0,
+          "device_sampled_peak_bytes": 53566570496,
+          "owned_processes_sampled_peak_bytes": 52923727872,
+          "worker_pid_sampled_peak_bytes": {
+            "970895": 52923727872
+          }
+        },
+        {
+          "logical_device": 1,
+          "physical_device": 1,
+          "device_sampled_peak_bytes": 52614463488,
+          "owned_processes_sampled_peak_bytes": 51967426560,
+          "worker_pid_sampled_peak_bytes": {
+            "970896": 51967426560
+          }
+        },
+        {
+          "logical_device": 2,
+          "physical_device": 3,
+          "device_sampled_peak_bytes": 52610269184,
+          "owned_processes_sampled_peak_bytes": 51967426560,
+          "worker_pid_sampled_peak_bytes": {
+            "970897": 51967426560
+          }
+        },
+        {
+          "logical_device": 3,
+          "physical_device": 5,
+          "device_sampled_peak_bytes": 52715126784,
+          "owned_processes_sampled_peak_bytes": 51967426560,
+          "worker_pid_sampled_peak_bytes": {
+            "970898": 51967426560
+          }
+        }
+      ]
+    },
+    {
+      "request_index": 2,
+      "count": 9,
+      "peak": [
+        {
+          "logical_device": 0,
+          "physical_device": 0,
+          "device_sampled_peak_bytes": 53566570496,
+          "owned_processes_sampled_peak_bytes": 52923727872,
+          "worker_pid_sampled_peak_bytes": {
+            "970895": 52923727872
+          }
+        },
+        {
+          "logical_device": 1,
+          "physical_device": 1,
+          "device_sampled_peak_bytes": 52614463488,
+          "owned_processes_sampled_peak_bytes": 51967426560,
+          "worker_pid_sampled_peak_bytes": {
+            "970896": 51967426560
+          }
+        },
+        {
+          "logical_device": 2,
+          "physical_device": 3,
+          "device_sampled_peak_bytes": 52610269184,
+          "owned_processes_sampled_peak_bytes": 51967426560,
+          "worker_pid_sampled_peak_bytes": {
+            "970897": 51967426560
+          }
+        },
+        {
+          "logical_device": 3,
+          "physical_device": 5,
+          "device_sampled_peak_bytes": 52715126784,
+          "owned_processes_sampled_peak_bytes": 51967426560,
+          "worker_pid_sampled_peak_bytes": {
+            "970898": 51967426560
+          }
+        }
+      ]
+    },
+    {
+      "request_index": 3,
+      "count": 9,
+      "peak": [
+        {
+          "logical_device": 0,
+          "physical_device": 0,
+          "device_sampled_peak_bytes": 53568667648,
+          "owned_processes_sampled_peak_bytes": 52925825024,
+          "worker_pid_sampled_peak_bytes": {
+            "970895": 52925825024
+          }
+        },
+        {
+          "logical_device": 1,
+          "physical_device": 1,
+          "device_sampled_peak_bytes": 52614463488,
+          "owned_processes_sampled_peak_bytes": 51967426560,
+          "worker_pid_sampled_peak_bytes": {
+            "970896": 51967426560
+          }
+        },
+        {
+          "logical_device": 2,
+          "physical_device": 3,
+          "device_sampled_peak_bytes": 52610269184,
+          "owned_processes_sampled_peak_bytes": 51967426560,
+          "worker_pid_sampled_peak_bytes": {
+            "970897": 51967426560
+          }
+        },
+        {
+          "logical_device": 3,
+          "physical_device": 5,
+          "device_sampled_peak_bytes": 52715126784,
+          "owned_processes_sampled_peak_bytes": 51967426560,
+          "worker_pid_sampled_peak_bytes": {
+            "970898": 51967426560
+          }
+        }
+      ]
+    },
+    {
+      "request_index": 4,
+      "count": 8,
+      "peak": [
+        {
+          "logical_device": 0,
+          "physical_device": 0,
+          "device_sampled_peak_bytes": 53568667648,
+          "owned_processes_sampled_peak_bytes": 52925825024,
+          "worker_pid_sampled_peak_bytes": {
+            "970895": 52925825024
+          }
+        },
+        {
+          "logical_device": 1,
+          "physical_device": 1,
+          "device_sampled_peak_bytes": 52614463488,
+          "owned_processes_sampled_peak_bytes": 51967426560,
+          "worker_pid_sampled_peak_bytes": {
+            "970896": 51967426560
+          }
+        },
+        {
+          "logical_device": 2,
+          "physical_device": 3,
+          "device_sampled_peak_bytes": 52610269184,
+          "owned_processes_sampled_peak_bytes": 51967426560,
+          "worker_pid_sampled_peak_bytes": {
+            "970897": 51967426560
+          }
+        },
+        {
+          "logical_device": 3,
+          "physical_device": 5,
+          "device_sampled_peak_bytes": 52715126784,
+          "owned_processes_sampled_peak_bytes": 51967426560,
+          "worker_pid_sampled_peak_bytes": {
+            "970898": 51967426560
+          }
+        }
+      ]
+    },
+    {
+      "request_index": 5,
+      "count": 9,
+      "peak": [
+        {
+          "logical_device": 0,
+          "physical_device": 0,
+          "device_sampled_peak_bytes": 53568667648,
+          "owned_processes_sampled_peak_bytes": 52925825024,
+          "worker_pid_sampled_peak_bytes": {
+            "970895": 52925825024
+          }
+        },
+        {
+          "logical_device": 1,
+          "physical_device": 1,
+          "device_sampled_peak_bytes": 52614463488,
+          "owned_processes_sampled_peak_bytes": 51967426560,
+          "worker_pid_sampled_peak_bytes": {
+            "970896": 51967426560
+          }
+        },
+        {
+          "logical_device": 2,
+          "physical_device": 3,
+          "device_sampled_peak_bytes": 52610269184,
+          "owned_processes_sampled_peak_bytes": 51967426560,
+          "worker_pid_sampled_peak_bytes": {
+            "970897": 51967426560
+          }
+        },
+        {
+          "logical_device": 3,
+          "physical_device": 5,
+          "device_sampled_peak_bytes": 52715126784,
+          "owned_processes_sampled_peak_bytes": 51967426560,
+          "worker_pid_sampled_peak_bytes": {
+            "970898": 51967426560
+          }
+        }
+      ]
+    }
+  ],
+  "per_device_measured_peak": [
+    {
+      "logical_device": 0,
+      "physical_device": 0,
+      "device_sampled_peak_bytes": 53568667648,
+      "owned_processes_sampled_peak_bytes": 52925825024,
+      "worker_pid_sampled_peak_bytes": {
+        "970895": 52925825024
+      }
+    },
+    {
+      "logical_device": 1,
+      "physical_device": 1,
+      "device_sampled_peak_bytes": 52614463488,
+      "owned_processes_sampled_peak_bytes": 51967426560,
+      "worker_pid_sampled_peak_bytes": {
+        "970896": 51967426560
+      }
+    },
+    {
+      "logical_device": 2,
+      "physical_device": 3,
+      "device_sampled_peak_bytes": 52610269184,
+      "owned_processes_sampled_peak_bytes": 51967426560,
+      "worker_pid_sampled_peak_bytes": {
+        "970897": 51967426560
+      }
+    },
+    {
+      "logical_device": 3,
+      "physical_device": 5,
+      "device_sampled_peak_bytes": 52715126784,
+      "owned_processes_sampled_peak_bytes": 51967426560,
+      "worker_pid_sampled_peak_bytes": {
+        "970898": 51967426560
+      }
+    }
+  ]
+}

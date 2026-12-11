@@ -1,0 +1,32 @@
+[
+  {
+    "name": "req_0000_0.png",
+    "sha256": "9a03b3d47413604c39321ef253dc713a3863bf59a4db3f5451f6a61ea3368976",
+    "bytes": 1087730
+  },
+  {
+    "name": "req_0001_0.png",
+    "sha256": "bd6a9edbc74e62e57a100b0a06c89251211c612ec48987a718cea82999482c7e",
+    "bytes": 1416312
+  },
+  {
+    "name": "req_0002_0.png",
+    "sha256": "bc9c3ea74b0f5f17be0a43b55cff608e9c4490c85b74658e364e9be94c6d654d",
+    "bytes": 1103840
+  },
+  {
+    "name": "req_0003_0.png",
+    "sha256": "9a03b3d47413604c39321ef253dc713a3863bf59a4db3f5451f6a61ea3368976",
+    "bytes": 1087730
+  },
+  {
+    "name": "req_0004_0.png",
+    "sha256": "bd6a9edbc74e62e57a100b0a06c89251211c612ec48987a718cea82999482c7e",
+    "bytes": 1416312
+  },
+  {
+    "name": "req_0005_0.png",
+    "sha256": "bc9c3ea74b0f5f17be0a43b55cff608e9c4490c85b74658e364e9be94c6d654d",
+    "bytes": 1103840
+  }
+]

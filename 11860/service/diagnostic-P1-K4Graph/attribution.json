@@ -1,0 +1,44 @@
+{
+  "source": "separate service instance after timed arms; torch profiler enabled only around second request",
+  "warmup_sha256": "1c33ae50db0ea78f7c00f4174c653d3bc1e9e85604766af3a2443f3dd34b56b0",
+  "observed_sha256": "1c33ae50db0ea78f7c00f4174c653d3bc1e9e85604766af3a2443f3dd34b56b0",
+  "per_trace": [
+    {
+      "file": "trace_rank2.json.gz",
+      "sha256": "6eb31574a91b1d761628a479a6864ebf0498db4a32c47723e6be31262431801c",
+      "bytes": 12805060,
+      "total_graph_launches": 0,
+      "vae_submit_scopes": 6,
+      "vae_attributed_launches": 0,
+      "sample": []
+    },
+    {
+      "file": "trace_rank3.json.gz",
+      "sha256": "30487a2656e49489d556c3bad1cbdacaee422626273c6452058e1622f361c018",
+      "bytes": 13001745,
+      "total_graph_launches": 0,
+      "vae_submit_scopes": 6,
+      "vae_attributed_launches": 0,
+      "sample": []
+    },
+    {
+      "file": "trace_rank0.json.gz",
+      "sha256": "04e5a8c40460f551bfdffdca27c6781b1e77e13d51824a88f3ac8950fbdd2b52",
+      "bytes": 12862129,
+      "total_graph_launches": 0,
+      "vae_submit_scopes": 6,
+      "vae_attributed_launches": 0,
+      "sample": []
+    },
+    {
+      "file": "trace_rank1.json.gz",
+      "sha256": "51c75985b50fd783fc96df30efb329dcd2774c09af7fe44a76cc458d4a7f4c5b",
+      "bytes": 13113336,
+      "total_graph_launches": 0,
+      "vae_submit_scopes": 6,
+      "vae_attributed_launches": 0,
+      "sample": []
+    }
+  ],
+  "vae_submit_graph_launches": 0
+}

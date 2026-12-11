@@ -1,0 +1,202 @@
+{
+  "run": "20261211-140307",
+  "arms": [
+    {
+      "P": 1,
+      "mode": "native",
+      "latency_mean_s": 2.5773518259326615,
+      "latency_p99_s": 2.6381380522623656,
+      "throughput_req_s": 0.38794771230919456,
+      "vae_mean_s": 0.6293382638444504,
+      "vae_p99_s": 0.6304986678995192,
+      "owned_process_peaks_mib": [
+        48892,
+        48872,
+        48872,
+        48872
+      ],
+      "process_labels": {
+        "904997": "DiffusionWorker_TP0_EP0",
+        "904998": "DiffusionWorker_TP1_EP1",
+        "904999": "DiffusionWorker_TP2_EP2",
+        "905000": "DiffusionWorker_TP3_EP3"
+      }
+    },
+    {
+      "P": 1,
+      "mode": "K4",
+      "latency_mean_s": 2.518007072620094,
+      "latency_p99_s": 2.6014521748758854,
+      "throughput_req_s": 0.3970859242858656,
+      "vae_mean_s": 0.5669920059541861,
+      "vae_p99_s": 0.5684652486816049,
+      "owned_process_peaks_mib": [
+        55696,
+        55676,
+        55676,
+        55676
+      ],
+      "process_labels": {
+        "922938": "DiffusionWorker_TP0_EP0",
+        "922939": "DiffusionWorker_TP1_EP1",
+        "922940": "DiffusionWorker_TP2_EP2",
+        "922941": "DiffusionWorker_TP3_EP3"
+      }
+    },
+    {
+      "P": 1,
+      "mode": "K4Graph",
+      "latency_mean_s": 2.5152229371791086,
+      "latency_p99_s": 2.6033424330875277,
+      "throughput_req_s": 0.39754393763565343,
+      "vae_mean_s": 0.5584739772602916,
+      "vae_p99_s": 0.5631491662934422,
+      "owned_process_peaks_mib": [
+        71622,
+        71602,
+        71602,
+        71602
+      ],
+      "process_labels": {
+        "984899": "DiffusionWorker_TP0_EP0",
+        "984900": "DiffusionWorker_TP1_EP1",
+        "984901": "DiffusionWorker_TP2_EP2",
+        "984902": "DiffusionWorker_TP3_EP3"
+      }
+    },
+    {
+      "P": 4,
+      "mode": "native",
+      "latency_mean_s": 2.1657489888990917,
+      "latency_p99_s": 2.2477115833200516,
+      "throughput_req_s": 0.46168470121288624,
+      "vae_mean_s": 0.2373661631718278,
+      "vae_p99_s": 0.24391036471351982,
+      "owned_process_peaks_mib": [
+        50474,
+        49560,
+        49560,
+        49560
+      ],
+      "process_labels": {
+        "970895": "DiffusionWorker_TP0_EP0",
+        "970896": "DiffusionWorker_TP1_EP1",
+        "970897": "DiffusionWorker_TP2_EP2",
+        "970898": "DiffusionWorker_TP3_EP3"
+      }
+    },
+    {
+      "P": 4,
+      "mode": "K4",
+      "latency_mean_s": 2.180094115125636,
+      "latency_p99_s": 2.238492838293314,
+      "throughput_req_s": 0.4586490280397179,
+      "vae_mean_s": 0.2243097856019934,
+      "vae_p99_s": 0.226423875708133,
+      "owned_process_peaks_mib": [
+        54870,
+        51854,
+        51854,
+        51854
+      ],
+      "process_labels": {
+        "957790": "DiffusionWorker_TP0_EP0",
+        "957791": "DiffusionWorker_TP1_EP1",
+        "957792": "DiffusionWorker_TP2_EP2",
+        "957793": "DiffusionWorker_TP3_EP3"
+      }
+    },
+    {
+      "P": 4,
+      "mode": "K4Graph",
+      "latency_mean_s": 2.1743497028946877,
+      "latency_p99_s": 2.252246522344649,
+      "throughput_req_s": 0.4598554260606155,
+      "vae_mean_s": 0.22677304781973362,
+      "vae_p99_s": 0.22991910316050052,
+      "owned_process_peaks_mib": [
+        59180,
+        55502,
+        55502,
+        55502
+      ],
+      "process_labels": {
+        "941686": "DiffusionWorker_TP0_EP0",
+        "941687": "DiffusionWorker_TP1_EP1",
+        "941688": "DiffusionWorker_TP2_EP2",
+        "941689": "DiffusionWorker_TP3_EP3"
+      }
+    }
+  ],
+  "pixel_comparisons": [
+    {
+      "P": 1,
+      "mode": "K4",
+      "exact": 0,
+      "mae_min": 0.23923397064208984,
+      "mae_max": 0.2526836395263672,
+      "max_absolute": 4,
+      "distinct_inputs": 3
+    },
+    {
+      "P": 1,
+      "mode": "K4Graph",
+      "exact": 0,
+      "mae_min": 0.2391942342122396,
+      "mae_max": 0.2526785532633464,
+      "max_absolute": 4,
+      "distinct_inputs": 3
+    },
+    {
+      "P": 4,
+      "mode": "K4",
+      "exact": 0,
+      "mae_min": 0.1223758061726888,
+      "mae_max": 0.1559915542602539,
+      "max_absolute": 4,
+      "distinct_inputs": 3
+    },
+    {
+      "P": 4,
+      "mode": "K4Graph",
+      "exact": 0,
+      "mae_min": 0.1223758061726888,
+      "mae_max": 0.1559915542602539,
+      "max_absolute": 4,
+      "distinct_inputs": 3
+    }
+  ],
+  "repeatability": {
+    "P1-K4": {
+      "repeat_pairs": 3,
+      "exact": 3,
+      "max_observed_px_delta": 0
+    },
+    "P1-K4Graph": {
+      "repeat_pairs": 3,
+      "exact": 3,
+      "max_observed_px_delta": 0
+    },
+    "P1-native": {
+      "repeat_pairs": 3,
+      "exact": 3,
+      "max_observed_px_delta": 0
+    },
+    "P4-K4": {
+      "repeat_pairs": 3,
+      "exact": 3,
+      "max_observed_px_delta": 0
+    },
+    "P4-K4Graph": {
+      "repeat_pairs": 3,
+      "exact": 3,
+      "max_observed_px_delta": 0
+    },
+    "P4-native": {
+      "repeat_pairs": 3,
+      "exact": 3,
+      "max_observed_px_delta": 0
+    }
+  },
+  "workflow": "separate service instance per arm, sequential client, one warmup plus six timed requests"
+}

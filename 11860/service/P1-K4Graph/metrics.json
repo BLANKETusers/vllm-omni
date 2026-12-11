@@ -1,0 +1,52 @@
+{
+  "duration": 15.092671355232596,
+  "completed_requests": 6,
+  "failed_requests": 0,
+  "request_errors": [],
+  "throughput_qps": 0.39754393763565343,
+  "latency_mean": 2.5152229371791086,
+  "latency_median": 2.549888418056071,
+  "latency_p99": 2.6033424330875277,
+  "latency_p95": 2.596819325350225,
+  "latency_p50": 2.549888418056071,
+  "peak_memory_mb_max": 69378.0,
+  "peak_memory_mb_mean": 69377.0,
+  "peak_memory_mb_median": 69377.0,
+  "stage_durations_mean": {
+    "HunyuanImage3Pipeline.patch_embed.forward": 0.05075726689149936,
+    "HunyuanImage3Pipeline.model.layers[0].self_attn.forward": 0.019180393156905968,
+    "HunyuanImage3Pipeline.model.layers[0].mlp.forward": 0.03636865348865589,
+    "HunyuanImage3Pipeline.model.layers[0].forward": 0.059569758673508964,
+    "HunyuanImage3Pipeline.model.forward": 1.369814617248873,
+    "HunyuanImage3Pipeline.final_layer.forward": 0.022231589071452618,
+    "HunyuanImage3Pipeline.vae.decode": 0.5584739772602916,
+    "queue_wait_ms": 0.5068276077508926,
+    "stage_0_gen_ms": 2103.8040531178317
+  },
+  "stage_durations_p50": {
+    "HunyuanImage3Pipeline.patch_embed.forward": 0.05068477522581816,
+    "HunyuanImage3Pipeline.model.layers[0].self_attn.forward": 0.019350153394043446,
+    "HunyuanImage3Pipeline.model.layers[0].mlp.forward": 0.03684404492378235,
+    "HunyuanImage3Pipeline.model.layers[0].forward": 0.060875763185322285,
+    "HunyuanImage3Pipeline.model.forward": 1.369068174622953,
+    "HunyuanImage3Pipeline.final_layer.forward": 0.022214790806174278,
+    "HunyuanImage3Pipeline.vae.decode": 0.5571748241782188,
+    "queue_wait_ms": 0.4885988309979439,
+    "stage_0_gen_ms": 2104.9726214259863
+  },
+  "stage_durations_p99": {
+    "HunyuanImage3Pipeline.patch_embed.forward": 0.051159417256712914,
+    "HunyuanImage3Pipeline.model.layers[0].self_attn.forward": 0.022617528308182956,
+    "HunyuanImage3Pipeline.model.layers[0].mlp.forward": 0.03813471803441644,
+    "HunyuanImage3Pipeline.model.layers[0].forward": 0.06346490709111094,
+    "HunyuanImage3Pipeline.model.forward": 1.371843776665628,
+    "HunyuanImage3Pipeline.final_layer.forward": 0.022334315348416567,
+    "HunyuanImage3Pipeline.vae.decode": 0.5631491662934422,
+    "queue_wait_ms": 0.5973778665065765,
+    "stage_0_gen_ms": 2121.6981599107385
+  },
+  "endpoint": "/v1/chat/completions",
+  "model": "tencent/HunyuanImage-3.0-Instruct",
+  "dataset": "custom",
+  "task": "t2i"
+}

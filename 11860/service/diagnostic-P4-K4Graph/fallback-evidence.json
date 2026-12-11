@@ -1,0 +1,106 @@
+{
+  "method": "Match submission intervals to the Python _decode_tensor callback, aten::conv3d CPU scope, and native graph API on the same process/thread in an out-of-band profiled request. A _decode_tensor call enclosed by live CudaVaeTileBackend.submit is its explicit eager branch. Capturing itself happens before the request.",
+  "per_rank": [
+    {
+      "rank_file": "trace_rank0.json.gz",
+      "sha256": "d446f00ee945033e03858ae9971d1e638dd80b739beb0ffafee0e0323848d55d",
+      "submit_scopes": [
+        {
+          "start": 6113457368763.729,
+          "end": 6113457387747.976,
+          "direct_decode_calls": 1,
+          "conv3d_cpu_ops": 88,
+          "graph_launches": 0
+        }
+      ]
+    },
+    {
+      "rank_file": "trace_rank2.json.gz",
+      "sha256": "6941aa9cf9948831e4b7a0a248966a30b9e89c57f1939ea532cdf26f6982e002",
+      "submit_scopes": [
+        {
+          "start": 6113457367862.986,
+          "end": 6113457384398.063,
+          "direct_decode_calls": 1,
+          "conv3d_cpu_ops": 88,
+          "graph_launches": 0
+        },
+        {
+          "start": 6113457454033.885,
+          "end": 6113457469638.958,
+          "direct_decode_calls": 1,
+          "conv3d_cpu_ops": 88,
+          "graph_launches": 0
+        },
+        {
+          "start": 6113457477910.183,
+          "end": 6113457492787.068,
+          "direct_decode_calls": 1,
+          "conv3d_cpu_ops": 88,
+          "graph_launches": 0
+        }
+      ]
+    },
+    {
+      "rank_file": "trace_rank1.json.gz",
+      "sha256": "ea7963aa12b254ef2fadddd4c779b93453cfad3f8a33abf69988815c0cd7ed6c",
+      "submit_scopes": [
+        {
+          "start": 6113457370083.416,
+          "end": 6113457388340.216,
+          "direct_decode_calls": 1,
+          "conv3d_cpu_ops": 88,
+          "graph_launches": 0
+        },
+        {
+          "start": 6113457455693.431,
+          "end": 6113457473332.363,
+          "direct_decode_calls": 1,
+          "conv3d_cpu_ops": 88,
+          "graph_launches": 0
+        },
+        {
+          "start": 6113457479857.373,
+          "end": 6113457496972.004,
+          "direct_decode_calls": 1,
+          "conv3d_cpu_ops": 88,
+          "graph_launches": 0
+        },
+        {
+          "start": 6113457503728.317,
+          "end": 6113457520605.531,
+          "direct_decode_calls": 1,
+          "conv3d_cpu_ops": 88,
+          "graph_launches": 0
+        }
+      ]
+    },
+    {
+      "rank_file": "trace_rank3.json.gz",
+      "sha256": "e4f5e5a9d39dea3762d0e5360de1496260dd9931039c278b189bf35dc0fc54f4",
+      "submit_scopes": [
+        {
+          "start": 6113457368612.989,
+          "end": 6113457385628.7705,
+          "direct_decode_calls": 1,
+          "conv3d_cpu_ops": 88,
+          "graph_launches": 0
+        },
+        {
+          "start": 6113457454370.534,
+          "end": 6113457469814.815,
+          "direct_decode_calls": 1,
+          "conv3d_cpu_ops": 88,
+          "graph_launches": 0
+        },
+        {
+          "start": 6113457478085.374,
+          "end": 6113457493036.054,
+          "direct_decode_calls": 1,
+          "conv3d_cpu_ops": 88,
+          "graph_launches": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+[
+  {
+    "arm": "P1-K4",
+    "seed": 34,
+    "first": "req_0000_0.png",
+    "repeat": "req_0003_0.png",
+    "exact": true,
+    "max_abs": 0,
+    "mae": 0.0
+  },
+  {
+    "arm": "P1-K4",
+    "seed": 35,
+    "first": "req_0001_0.png",
+    "repeat": "req_0004_0.png",
+    "exact": true,
+    "max_abs": 0,
+    "mae": 0.0
+  },
+  {
+    "arm": "P1-K4",
+    "seed": 36,
+    "first": "req_0002_0.png",
+    "repeat": "req_0005_0.png",
+    "exact": true,
+    "max_abs": 0,
+    "mae": 0.0
+  },
+  {
+    "arm": "P1-K4Graph",
+    "seed": 34,
+    "first": "req_0000_0.png",
+    "repeat": "req_0003_0.png",
+    "exact": true,
+    "max_abs": 0,
+    "mae": 0.0
+  },
+  {
+    "arm": "P1-K4Graph",
+    "seed": 35,
+    "first": "req_0001_0.png",
+    "repeat": "req_0004_0.png",
+    "exact": true,
+    "max_abs": 0,
+    "mae": 0.0
+  },
+  {
+    "arm": "P1-K4Graph",
+    "seed": 36,
+    "first": "req_0002_0.png",
+    "repeat": "req_0005_0.png",
+    "exact": true,
+    "max_abs": 0,
+    "mae": 0.0
+  },
+  {
+    "arm": "P1-native",
+    "seed": 34,
+    "first": "req_0000_0.png",
+    "repeat": "req_0003_0.png",
+    "exact": true,
+    "max_abs": 0,
+    "mae": 0.0
+  },
+  {
+    "arm": "P1-native",
+    "seed": 35,
+    "first": "req_0001_0.png",
+    "repeat": "req_0004_0.png",
+    "exact": true,
+    "max_abs": 0,
+    "mae": 0.0
+  },
+  {
+    "arm": "P1-native",
+    "seed": 36,
+    "first": "req_0002_0.png",
+    "repeat": "req_0005_0.png",
+    "exact": true,
+    "max_abs": 0,
+    "mae": 0.0
+  },
+  {
+    "arm": "P4-K4",
+    "seed": 34,
+    "first": "req_0000_0.png",
+    "repeat": "req_0003_0.png",
+    "exact": true,
+    "max_abs": 0,
+    "mae": 0.0
+  },
+  {
+    "arm": "P4-K4",
+    "seed": 35,
+    "first": "req_0001_0.png",
+    "repeat": "req_0004_0.png",
+    "exact": true,
+    "max_abs": 0,
+    "mae": 0.0
+  },
+  {
+    "arm": "P4-K4",
+    "seed": 36,
+    "first": "req_0002_0.png",
+    "repeat": "req_0005_0.png",
+    "exact": true,
+    "max_abs": 0,
+    "mae": 0.0
+  },
+  {
+    "arm": "P4-K4Graph",
+    "seed": 34,
+    "first": "req_0000_0.png",
+    "repeat": "req_0003_0.png",
+    "exact": true,
+    "max_abs": 0,
+    "mae": 0.0
+  },
+  {
+    "arm": "P4-K4Graph",
+    "seed": 35,
+    "first": "req_0001_0.png",
+    "repeat": "req_0004_0.png",
+    "exact": true,
+    "max_abs": 0,
+    "mae": 0.0
+  },
+  {
+    "arm": "P4-K4Graph",
+    "seed": 36,
+    "first": "req_0002_0.png",
+    "repeat": "req_0005_0.png",
+    "exact": true,
+    "max_abs": 0,
+    "mae": 0.0
+  },
+  {
+    "arm": "P4-native",
+    "seed": 34,
+    "first": "req_0000_0.png",
+    "repeat": "req_0003_0.png",
+    "exact": true,
+    "max_abs": 0,
+    "mae": 0.0
+  },
+  {
+    "arm": "P4-native",
+    "seed": 35,
+    "first": "req_0001_0.png",
+    "repeat": "req_0004_0.png",
+    "exact": true,
+    "max_abs": 0,
+    "mae": 0.0
+  },
+  {
+    "arm": "P4-native",
+    "seed": 36,
+    "first": "req_0002_0.png",
+    "repeat": "req_0005_0.png",
+    "exact": true,
+    "max_abs": 0,
+    "mae": 0.0
+  }
+]
