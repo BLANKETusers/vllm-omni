@@ -1,0 +1,96 @@
+{
+  "baseline": "64aeb348466639b12b29d5950b3460095807c34b",
+  "candidate": "a49bea9cb9a8f45e8232dba0d360403dedd2dbca",
+  "rtol": 0.001,
+  "atol": 0.001,
+  "outputs": {
+    "conditioning_latent.npy": {
+      "shape": [
+        1,
+        16,
+        1,
+        8,
+        8
+      ],
+      "max_abs": 0.0,
+      "bitwise_equal": true
+    },
+    "k1-n1-g0.npy": {
+      "shape": [
+        1,
+        3,
+        1,
+        16,
+        16
+      ],
+      "max_abs": 0.0,
+      "bitwise_equal": true
+    },
+    "k1-n2-g0.npy": {
+      "shape": [
+        1,
+        3,
+        1,
+        16,
+        16
+      ],
+      "max_abs": 0.0,
+      "bitwise_equal": true
+    },
+    "k1-n2-g1.npy": {
+      "shape": [
+        1,
+        3,
+        1,
+        16,
+        16
+      ],
+      "max_abs": 0.0,
+      "bitwise_equal": true
+    },
+    "k1-n4-g0.npy": {
+      "shape": [
+        1,
+        3,
+        1,
+        16,
+        16
+      ],
+      "max_abs": 0.0,
+      "bitwise_equal": true
+    },
+    "k2-n1-g0.npy": {
+      "shape": [
+        1,
+        3,
+        1,
+        16,
+        16
+      ],
+      "max_abs": 0.0,
+      "bitwise_equal": true
+    },
+    "k2-n2-g1.npy": {
+      "shape": [
+        1,
+        3,
+        1,
+        16,
+        16
+      ],
+      "max_abs": 0.0,
+      "bitwise_equal": true
+    },
+    "native.npy": {
+      "shape": [
+        1,
+        3,
+        1,
+        16,
+        16
+      ],
+      "max_abs": 0.0,
+      "bitwise_equal": true
+    }
+  }
+}

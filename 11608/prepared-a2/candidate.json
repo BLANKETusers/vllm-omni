@@ -1,0 +1,114 @@
+{
+  "commit": "2a0f73024fce1c6bce84601361b3276298205e02",
+  "weights_sha256": "8b399dafc5ee124a0943a4609b76617648a93a6f549fdf78d2b10780a794bc44",
+  "device": "Ascend910B1",
+  "torch": "2.10.0+cpu",
+  "torch_npu": "2.10.0.post7",
+  "cann": "/dataset/home/z00897794/experiments/vae-tile-rfc10537-a2/env034/Ascend/cann-9.2.1",
+  "input_shape": [
+    1,
+    16,
+    1,
+    8,
+    8
+  ],
+  "local_tiles": 9,
+  "input_seed": 317,
+  "weights_seed": 73,
+  "fixture": "randomly initialized tiny HunyuanImage3 decoder; float32",
+  "comparison": {
+    "native": {
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "exact": true,
+      "close": true
+    },
+    "K1": {
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "exact": true,
+      "close": true
+    },
+    "K2": {
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "exact": true,
+      "close": true
+    },
+    "K4": {
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "exact": true,
+      "close": true
+    }
+  },
+  "within_process": {
+    "native": {
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "exact": true,
+      "close": true
+    },
+    "K1": {
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "exact": true,
+      "close": true
+    },
+    "K2": {
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "exact": true,
+      "close": true
+    },
+    "K4": {
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "exact": true,
+      "close": true
+    }
+  },
+  "rtol": 0.0001,
+  "atol": 1e-05,
+  "warmups": 3,
+  "raw_ms": {
+    "native": [
+      31.391786,
+      31.381666,
+      31.481829,
+      31.503099,
+      31.813117,
+      31.396686
+    ],
+    "K1": [
+      34.801105,
+      34.61807,
+      35.295508,
+      34.747844,
+      34.862576,
+      34.749253
+    ],
+    "K2": [
+      21.794647,
+      21.788226,
+      21.736975,
+      21.829907,
+      21.960941,
+      21.769526
+    ],
+    "K4": [
+      18.360388,
+      18.357627,
+      18.339957,
+      18.415679,
+      18.547832,
+      18.399158
+    ]
+  },
+  "median_ms": {
+    "native": 31.4392575,
+    "K1": 34.775179,
+    "K2": 21.791436500000003,
+    "K4": 18.379773
+  }
+}

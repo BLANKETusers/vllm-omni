@@ -1,0 +1,1 @@
+{"global_slots": [0, 2], "expected_static_inputs": [2, 3], "observed_static_inputs": [0.0, 3.0], "normal_output": [3.0, 4.0]}

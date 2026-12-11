@@ -1,0 +1,19 @@
+.........................                                                [100%]
+=============================== warnings summary ===============================
+../../vae-tile-rfc10537-a2/env034/venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1636
+  /dataset/home/z00897794/experiments/vae-tile-rfc10537-a2/env034/venv/lib/python3.12/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: asyncio_mode
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+vllm_omni/__init__.py:22
+  /dataset/home/z00897794/experiments/omni-5pr-20261211/pr3-device/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
+  This typically happens in development mode before building.
+  Using fallback version 'dev'.
+    from .version import __version__, __version_tuple__  # isort:skip # noqa: F401
+
+../../vae-tile-rfc10537-a2/env034/venv/lib/python3.12/site-packages/torch/jit/_script.py:362: 14 warnings
+  /dataset/home/z00897794/experiments/vae-tile-rfc10537-a2/env034/venv/lib/python3.12/site-packages/torch/jit/_script.py:362: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+25 passed, 16 warnings in 21.67s

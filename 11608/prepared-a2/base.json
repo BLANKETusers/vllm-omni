@@ -1,0 +1,51 @@
+{
+  "commit": "4fcbae0d9e6fc2e1383c0540ed711b48dcee694b",
+  "weights_sha256": "8b399dafc5ee124a0943a4609b76617648a93a6f549fdf78d2b10780a794bc44",
+  "device": "Ascend910B1",
+  "torch": "2.10.0+cpu",
+  "torch_npu": "2.10.0.post7",
+  "cann": "/dataset/home/z00897794/experiments/vae-tile-rfc10537-a2/env034/Ascend/cann-9.2.1",
+  "input_shape": [
+    1,
+    16,
+    1,
+    8,
+    8
+  ],
+  "local_tiles": 9,
+  "input_seed": 317,
+  "weights_seed": 73,
+  "fixture": "randomly initialized tiny HunyuanImage3 decoder; float32",
+  "comparison": {
+    "native": {
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "exact": true,
+      "close": true
+    }
+  },
+  "within_process": {
+    "native": {
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "exact": true,
+      "close": true
+    }
+  },
+  "rtol": 0.0001,
+  "atol": 1e-05,
+  "warmups": 3,
+  "raw_ms": {
+    "native": [
+      31.90076,
+      32.053714,
+      32.410713,
+      31.213512,
+      36.467099,
+      32.020653
+    ]
+  },
+  "median_ms": {
+    "native": 32.0371835
+  }
+}

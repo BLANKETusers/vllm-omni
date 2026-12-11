@@ -1,0 +1,77 @@
+{
+  "1": {
+    "generation": 0,
+    "prepared": {
+      "hunyuan-image3-tiny": {
+        "selected_n": 1,
+        "qualified_cap": 1,
+        "local_work_cap": 9,
+        "limit_bytes": 1073741824,
+        "peak_headroom_bytes": 134217728,
+        "predicted_peak_bytes": 402653184,
+        "predicted_by_n": {
+          "1": 402653184
+        },
+        "replicas": {
+          "((1, 16, 1, 4, 4), torch.float32, 'npu:0')": 1,
+          "((1, 16, 1, 4, 2), torch.float32, 'npu:0')": 1,
+          "((1, 16, 1, 2, 4), torch.float32, 'npu:0')": 1,
+          "((1, 16, 1, 2, 2), torch.float32, 'npu:0')": 1
+        },
+        "limited_by": "qualified_cap",
+        "fallback_reason": "concurrent_safe not declared"
+      }
+    },
+    "failed": {}
+  },
+  "2": {
+    "generation": 0,
+    "prepared": {
+      "hunyuan-image3-tiny": {
+        "selected_n": 1,
+        "qualified_cap": 1,
+        "local_work_cap": 5,
+        "limit_bytes": 1073741824,
+        "peak_headroom_bytes": 134217728,
+        "predicted_peak_bytes": 402653184,
+        "predicted_by_n": {
+          "1": 402653184
+        },
+        "replicas": {
+          "((2, 16, 1, 4, 4), torch.float32, 'npu:0')": 1,
+          "((2, 16, 1, 4, 2), torch.float32, 'npu:0')": 1,
+          "((2, 16, 1, 2, 4), torch.float32, 'npu:0')": 1,
+          "((1, 16, 1, 2, 2), torch.float32, 'npu:0')": 1
+        },
+        "limited_by": "qualified_cap",
+        "fallback_reason": "concurrent_safe not declared"
+      }
+    },
+    "failed": {}
+  },
+  "4": {
+    "generation": 0,
+    "prepared": {
+      "hunyuan-image3-tiny": {
+        "selected_n": 1,
+        "qualified_cap": 1,
+        "local_work_cap": 4,
+        "limit_bytes": 1073741824,
+        "peak_headroom_bytes": 134217728,
+        "predicted_peak_bytes": 402653184,
+        "predicted_by_n": {
+          "1": 402653184
+        },
+        "replicas": {
+          "((4, 16, 1, 4, 4), torch.float32, 'npu:0')": 1,
+          "((2, 16, 1, 4, 2), torch.float32, 'npu:0')": 1,
+          "((2, 16, 1, 2, 4), torch.float32, 'npu:0')": 1,
+          "((1, 16, 1, 2, 2), torch.float32, 'npu:0')": 1
+        },
+        "limited_by": "qualified_cap",
+        "fallback_reason": "concurrent_safe not declared"
+      }
+    },
+    "failed": {}
+  }
+}
