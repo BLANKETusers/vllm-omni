@@ -1,0 +1,41 @@
+{
+  "sha": "e652744c2f37d863a28ea076d2a1f737660439bb",
+  "device": "cpu",
+  "rows": [
+    {
+      "case": "BF16 base",
+      "LoRAConfig": false,
+      "requested_backend": "auto"
+    },
+    {
+      "case": "BF16 opt-in",
+      "LoRAConfig": true,
+      "requested_backend": "auto"
+    },
+    {
+      "case": "startup PEFT",
+      "LoRAConfig": true,
+      "requested_backend": "auto"
+    },
+    {
+      "case": "distill",
+      "LoRAConfig": false,
+      "requested_backend": "auto"
+    },
+    {
+      "case": "dense",
+      "LoRAConfig": false,
+      "requested_backend": "auto"
+    },
+    {
+      "case": "online FP8 base",
+      "LoRAConfig": false,
+      "requested_backend": "auto"
+    },
+    {
+      "case": "online MXFP4 Marlin base",
+      "LoRAConfig": false,
+      "requested_backend": "marlin"
+    }
+  ]
+}

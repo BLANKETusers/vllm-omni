@@ -1,0 +1,5 @@
+HEAD exit=0: e652744c2f37d863a28ea076d2a1f737660439bb
+BASE exit=0: 4fcbae0d9e6fc2e1383c0540ed711b48dcee694b
+diff-check exit=0: 
+check tests/config/test_omni_config.py exit=0: All checks passed!
+format --check exit=0: 12 files already formatted

@@ -1,0 +1,10 @@
+(DiffusionWorker_TP1 pid=823207) INFO 12-11 13:39:26 [selector.py:93] Resolved diffusion attention backend 'FLASH_ATTN' for role='self' via attention_config.default
+(DiffusionWorker_TP0 pid=823206) INFO 12-11 13:39:26 [selector.py:93] Resolved diffusion attention backend 'FLASH_ATTN' for role='self' via attention_config.default
+(DiffusionWorker_TP2 pid=823208) INFO 12-11 13:39:26 [selector.py:93] Resolved diffusion attention backend 'FLASH_ATTN' for role='self' via attention_config.default
+(DiffusionWorker_TP3 pid=823209) INFO 12-11 13:39:26 [selector.py:93] Resolved diffusion attention backend 'FLASH_ATTN' for role='self' via attention_config.default
+(DiffusionWorker_TP0 pid=823206) WARNING 12-11 13:39:59 [fused_moe.py:1350] Using default MoE config. Performance might be sub-optimal!
+(DiffusionWorker_TP0 pid=823206) INFO 12-11 13:40:33 [manager.py:919] Loaded LoRA model: id=8182, num_modules=384
+(DiffusionWorker_TP2 pid=823208) INFO 12-11 13:40:33 [manager.py:919] Loaded LoRA model: id=8182, num_modules=384
+(DiffusionWorker_TP3 pid=823209) INFO 12-11 13:40:33 [manager.py:919] Loaded LoRA model: id=8182, num_modules=384
+(DiffusionWorker_TP1 pid=823207) INFO 12-11 13:40:33 [manager.py:919] Loaded LoRA model: id=8182, num_modules=384
+PASSED candidate-opt-in: {'baseline.png': 'b2db4c02159db51d8f23caa8d65534c34b38be1ff7a3e6a8974681780d5136f4', 'restored.png': 'b2db4c02159db51d8f23caa8d65534c34b38be1ff7a3e6a8974681780d5136f4', 'repeated.png': '80cf18e1e28be7bc6a2e616b10e55a7c8c03ce7025f5f7cc85da8ebd802dde6d', 'adapted.png': '80cf18e1e28be7bc6a2e616b10e55a7c8c03ce7025f5f7cc85da8ebd802dde6d', 'zero_scale.png': 'b2db4c02159db51d8f23caa8d65534c34b38be1ff7a3e6a8974681780d5136f4'}

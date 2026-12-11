@@ -1,0 +1,6 @@
+{
+  "process_started_utc": "2026-12-11T05:38:03+00:00",
+  "image_checksums_written_utc": "2026-12-11T05:40:47.989739+00:00",
+  "launch_to_verified_images_seconds": 164.99,
+  "boundary": "includes startup, model load, generation, CUDA worker cleanup and output checks; no serving performance claim"
+}
