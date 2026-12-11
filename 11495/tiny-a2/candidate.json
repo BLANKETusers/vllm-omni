@@ -1,0 +1,88 @@
+{
+  "commit": "7fb3990e95c8c54577d2f99b7b5b37592aef66fa",
+  "weights_sha256": "8b399dafc5ee124a0943a4609b76617648a93a6f549fdf78d2b10780a794bc44",
+  "device": "Ascend910B1",
+  "torch": "2.10.0+cpu",
+  "torch_npu": "2.10.0.post7",
+  "cann": "/dataset/home/z00897794/experiments/vae-tile-rfc10537-a2/env034/Ascend/cann-9.2.1",
+  "input_shape": [
+    1,
+    16,
+    1,
+    8,
+    8
+  ],
+  "local_tiles": 9,
+  "input_seed": 317,
+  "weights_seed": 73,
+  "fixture": "randomly initialized tiny HunyuanImage3 decoder; float32",
+  "comparison": {
+    "native": {
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "exact": true,
+      "close": true
+    },
+    "K1": {
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "exact": true,
+      "close": true
+    },
+    "K2": {
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "exact": true,
+      "close": true
+    },
+    "K4": {
+      "max_abs": 0.0,
+      "mae": 0.0,
+      "exact": true,
+      "close": true
+    }
+  },
+  "rtol": 0.0001,
+  "atol": 1e-05,
+  "warmups": 3,
+  "raw_ms": {
+    "native": [
+      32.220317,
+      32.216718,
+      32.121885,
+      32.352782,
+      32.30405,
+      32.186907
+    ],
+    "K1": [
+      34.255371,
+      36.160851,
+      34.041915,
+      34.075276,
+      34.036345,
+      33.948353
+    ],
+    "K2": [
+      21.818937,
+      21.817617,
+      21.605482,
+      21.623182,
+      21.611632,
+      21.548881
+    ],
+    "K4": [
+      18.494981,
+      18.202743,
+      18.264505,
+      18.299836,
+      18.317797,
+      18.215124
+    ]
+  },
+  "median_ms": {
+    "native": 32.218517500000004,
+    "K1": 34.0585955,
+    "K2": 21.617407,
+    "K4": 18.2821705
+  }
+}

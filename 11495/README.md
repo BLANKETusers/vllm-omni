@@ -1,0 +1,9 @@
+# PR 11495 — Hunyuan spatial VAE decode
+
+The upstream checkout is 4fcbae0d9e6fc2e1383c0540ed711b48dcee694b. The candidate is 7fb3990e95c8c54577d2f99b7b5b37592aef66fa. Each pair ran on one reserved Ascend 910B1. Both interpreters read the same library environment, fixture and weights. The baseline executed the unmodified Hunyuan spatial_tiled_decode. The candidate evaluated its native path and attached eager runners for K=1, 2 and 4. The raw results include rotated run order, synchronized wall-clock samples, Torch/NPU versions, input shapes and decoded tensor differences.
+
+In the tiny float32 fixture all four candidate outputs exactly match upstream. In the BF16 HunyuanImage-3.0-Instruct VAE (checkpoint 2ec2c78bee7d4b94157341fba86c4c2c7b1858b2), the input is a 768×768 crop of the repository Hunyuan reference image. The upstream encoder produced the saved posterior mean. Native and K=1 match upstream exactly. K=2 and K=4 each have max absolute difference 0.03125. Mean absolute differences are 0.0004720 and 0.0004726. Both exceed the strict elementwise test on this input. No full-generation or perceptual equivalence claim is made.
+
+The checkpoint candidate median isolated VAE decode times in ms were native 582.85, K=1 713.17, K=2 702.84, K=4 706.29 (two warmups and three measured samples). The tiny fixture shows a different trend. These runs do not select a recommended K or establish an end-to-end speedup.
+
+The PNGs use the first temporal slice. For the checkpoint, all PNGs use the same [-1,1] mapping. The complete BF16 outputs are stored losslessly as compressed uint16 data. Load the bfloat16_bits array and expand to float32 with (bits.astype("uint32") << 16).view("float32"). The source image hash, VAE parameter hash and exact input latent accompany each comparison. The scripts ran from clean checkouts. Set the environment paths at the top of the shell script to reproduce on Ascend.
