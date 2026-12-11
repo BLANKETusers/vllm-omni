@@ -1,0 +1,68 @@
+[
+  {
+    "input_shape": [
+      6,
+      64
+    ],
+    "activation_dtype": "torch.float16",
+    "input_dtype": "torch.float32",
+    "same_logit_storage": true,
+    "weight_bytes_exact": true,
+    "expert_ids_exact": true
+  },
+  {
+    "input_shape": [
+      6,
+      64
+    ],
+    "activation_dtype": "torch.float16",
+    "input_dtype": "torch.float32",
+    "same_logit_storage": true,
+    "weight_bytes_exact": true,
+    "expert_ids_exact": true
+  },
+  {
+    "input_shape": [
+      6,
+      64
+    ],
+    "activation_dtype": "torch.bfloat16",
+    "input_dtype": "torch.float32",
+    "same_logit_storage": true,
+    "weight_bytes_exact": true,
+    "expert_ids_exact": true
+  },
+  {
+    "input_shape": [
+      6,
+      64
+    ],
+    "activation_dtype": "torch.bfloat16",
+    "input_dtype": "torch.float32",
+    "same_logit_storage": true,
+    "weight_bytes_exact": true,
+    "expert_ids_exact": true
+  },
+  {
+    "input_shape": [
+      6,
+      64
+    ],
+    "activation_dtype": "torch.float32",
+    "input_dtype": "torch.float32",
+    "same_logit_storage": true,
+    "weight_bytes_exact": true,
+    "expert_ids_exact": true
+  },
+  {
+    "input_shape": [
+      6,
+      64
+    ],
+    "activation_dtype": "torch.float32",
+    "input_dtype": "torch.float32",
+    "same_logit_storage": true,
+    "weight_bytes_exact": true,
+    "expert_ids_exact": true
+  }
+]
