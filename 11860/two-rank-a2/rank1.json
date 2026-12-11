@@ -1,0 +1,106 @@
+{
+  "head": "cf70089a87dd00dcab2b7c2db2bafee8a278c62b",
+  "rank": 1,
+  "world": 2,
+  "backend": "hccl",
+  "device": "Ascend910B1",
+  "torch": "2.14.0+cpu",
+  "torch_npu": "2.14.0",
+  "cases": [
+    {
+      "name": "k2-graph0",
+      "report": {
+        "generation": 0,
+        "prepared": {
+          "hunyuan-image3-rank1": {
+            "selected_n": 1,
+            "qualified_cap": 1,
+            "local_work_cap": 10,
+            "limit_bytes": 56879964160,
+            "peak_headroom_bytes": 1073741824,
+            "predicted_peak_bytes": 1419999127,
+            "measured_peak_bytes": 0,
+            "predicted_by_n": {
+              "1": 1419999127
+            },
+            "replicas": {
+              "((2, 16, 1, 4, 4), torch.float32, 'npu:1')": 1,
+              "((2, 16, 1, 4, 1), torch.float32, 'npu:1')": 1,
+              "((2, 16, 1, 1, 4), torch.float32, 'npu:1')": 1,
+              "((1, 16, 1, 1, 4), torch.float32, 'npu:1')": 1
+            },
+            "limited_by": "qualified_cap",
+            "fallback_reason": "concurrent_safe not declared"
+          }
+        },
+        "failed": {}
+      },
+      "last_run": {
+        "tiles": 4,
+        "batch_size": 2,
+        "full_batches": 1,
+        "tail_batches": 2,
+        "eager_batches": 3,
+        "graph_batches": 0,
+        "units": 3,
+        "selected_n": 1,
+        "active_slots": 1,
+        "streams_used": 1,
+        "prepared": true,
+        "generation": 0,
+        "fallback_reason": null,
+        "mode": "eager",
+        "capture_peak_bytes": null
+      },
+      "exact": false,
+      "max_abs": 6.721913814544678e-05
+    },
+    {
+      "name": "k1-graph1",
+      "report": {
+        "generation": 1,
+        "prepared": {
+          "hunyuan-image3-rank1": {
+            "selected_n": 4,
+            "qualified_cap": 4,
+            "local_work_cap": 19,
+            "limit_bytes": 56854798336,
+            "peak_headroom_bytes": 1073741824,
+            "predicted_peak_bytes": 2025864933,
+            "measured_peak_bytes": 1251999744,
+            "predicted_by_n": {
+              "4": 2025864933
+            },
+            "replicas": {
+              "((1, 16, 1, 4, 4), torch.float32, 'npu:1')": 4,
+              "((1, 16, 1, 4, 1), torch.float32, 'npu:1')": 4,
+              "((1, 16, 1, 1, 4), torch.float32, 'npu:1')": 3
+            },
+            "limited_by": "qualified_cap",
+            "fallback_reason": null
+          }
+        },
+        "failed": {}
+      },
+      "last_run": {
+        "tiles": 4,
+        "batch_size": 1,
+        "full_batches": 4,
+        "tail_batches": 0,
+        "eager_batches": 2,
+        "graph_batches": 2,
+        "units": 4,
+        "selected_n": 4,
+        "active_slots": 1,
+        "streams_used": 1,
+        "prepared": true,
+        "generation": 1,
+        "fallback_reason": "signature_miss",
+        "mode": "mixed",
+        "capture_peak_bytes": 178257920
+      },
+      "exact": false,
+      "max_abs": 6.721913814544678e-05
+    }
+  ]
+}
