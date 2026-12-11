@@ -1,0 +1,11 @@
+# Hunyuan VAE serving validation for PR 11860
+
+Candidate `cf70089a87dd00dcab2b7c2db2bafee8a278c62b` is stacked on PRs 11495, 11608 and 11856. The merge base is `4fcbae0d9e6fc2e1383c0540ed711b48dcee694b`.
+
+On a single NVIDIA L20X, the suite passed 95 tests. The separate offline CPU regression run passed 81. The changed-file pre-commit log records the same four mypy diagnostics and autoencoder SPDX header issue reproduced on the untouched merge base.
+
+The CUDA fixture constructs a tiny FP32 Hunyuan VAE and passes it to the production `setup_hunyuan_vae_tile_runner` function. Seed 0 produces a latent of shape [1, 16, 1, 8, 8]. The eager K=2 arm and Graph K=1 arm both produced exactly the same merged tensor as native decode. The last decode recorded zero and four graph batches, respectively. Each arm's native and runner images, per-tile differences, environment and reproduction code are under [cuda](cuda). These component runs measure neither request throughput nor trained BF16 image quality.
+
+On one reserved Ascend 910B1, the tiny FP32 worker fixture tested three setups on the same weights and latent. The non-dedicated K=1 Graph request kept the native decoder. Eager K=2 ran five eager batches at N=1. K=1 with the dedicated-worker flag selected N=4, replayed four graph batches, and ran five eager batches on a signature miss. After invalidation both attached runners used only eager batches, with prepared=false. Relative to the initial native tensor every arm including the native repeat differed by at most 0.00006722, within the recorded 0.001 tolerances. These are worker-setup cases on one physical device. The dedicated-process bit is set in the fixture. Inputs and raw outputs are in [a2](a2).
+
+The A2 run used PyTorch 2.14.0+cpu and torch_npu 2.14.0 from the existing local image (digest sha256:6c9070fd911f76b69a6c8e564c6fdd9ebdf43df86b03e3d4bb8eb205dc5c284b), vLLM 0.35.0 from the release source archive (SHA-256 758a8282ddf63ef398bed8a94f4721f7030c97b87a9224ff3fae7039d83a538a), and vllm-ascend source cb2874824073a0753210c296e581c5d89b1ddbd9. For this VAE component, the plugin was built using its standard `SOC_VERSION=ascend910b1 COMPILE_CUSTOM_KERNELS=0 python setup.py build_py` command. The worker imports and the NPU decoder used this combination. The old 0.34 Ascend plugin fails to import against 0.35.

@@ -1,0 +1,570 @@
+{
+  "pr": "PR4#11860",
+  "kind": "setup_hunyuan_vae_tile_runner_vs_native_tiles",
+  "revision": "cf70089a87dd00dcab2b7c2db2bafee8a278c62b",
+  "hardware": "NVIDIA L20X",
+  "device": "cuda:0",
+  "torch": "2.14.0+cu130",
+  "seed": 0,
+  "input": {
+    "type": "randn_latent",
+    "shape": [
+      1,
+      16,
+      1,
+      8,
+      8
+    ],
+    "dtype": "torch.float32",
+    "note": "tiny Hunyuan component via setup_hunyuan_vae_tile_runner"
+  },
+  "timestamp_asia_shanghai": "2026-12-11 13:14:10 CST",
+  "command": "/data/z00896694/exp/omni-5pr-20261211/quality.py --mode pr4 --repo /data/z00896694/exp/omni-5pr-20261211/pr4 --out /data/z00896694/exp/omni-5pr-20261211/evidence/pr4",
+  "host": "dedicated-developjob-8gpu2-e0876-7556b5c666-z6wvs",
+  "cases": [
+    {
+      "K": 2,
+      "graph": false,
+      "selected_n": 4,
+      "tile_mae_max": 0.0,
+      "tile_max_abs_max": 0.0,
+      "merged_vs_native": {
+        "equal": true,
+        "allclose_1e3": true,
+        "mae": 0.0,
+        "max_abs": 0.0,
+        "finite_a": true,
+        "finite_b": true,
+        "shape_a": [
+          1,
+          3,
+          1,
+          16,
+          16
+        ],
+        "shape_b": [
+          1,
+          3,
+          1,
+          16,
+          16
+        ]
+      },
+      "per_tile": {
+        "0": {
+          "equal": true,
+          "allclose_1e3": true,
+          "mae": 0.0,
+          "max_abs": 0.0,
+          "finite_a": true,
+          "finite_b": true,
+          "shape_a": [
+            1,
+            3,
+            1,
+            8,
+            8
+          ],
+          "shape_b": [
+            1,
+            3,
+            1,
+            8,
+            8
+          ]
+        },
+        "1": {
+          "equal": true,
+          "allclose_1e3": true,
+          "mae": 0.0,
+          "max_abs": 0.0,
+          "finite_a": true,
+          "finite_b": true,
+          "shape_a": [
+            1,
+            3,
+            1,
+            8,
+            8
+          ],
+          "shape_b": [
+            1,
+            3,
+            1,
+            8,
+            8
+          ]
+        },
+        "2": {
+          "equal": true,
+          "allclose_1e3": true,
+          "mae": 0.0,
+          "max_abs": 0.0,
+          "finite_a": true,
+          "finite_b": true,
+          "shape_a": [
+            1,
+            3,
+            1,
+            8,
+            4
+          ],
+          "shape_b": [
+            1,
+            3,
+            1,
+            8,
+            4
+          ]
+        },
+        "3": {
+          "equal": true,
+          "allclose_1e3": true,
+          "mae": 0.0,
+          "max_abs": 0.0,
+          "finite_a": true,
+          "finite_b": true,
+          "shape_a": [
+            1,
+            3,
+            1,
+            8,
+            8
+          ],
+          "shape_b": [
+            1,
+            3,
+            1,
+            8,
+            8
+          ]
+        },
+        "4": {
+          "equal": true,
+          "allclose_1e3": true,
+          "mae": 0.0,
+          "max_abs": 0.0,
+          "finite_a": true,
+          "finite_b": true,
+          "shape_a": [
+            1,
+            3,
+            1,
+            8,
+            8
+          ],
+          "shape_b": [
+            1,
+            3,
+            1,
+            8,
+            8
+          ]
+        },
+        "5": {
+          "equal": true,
+          "allclose_1e3": true,
+          "mae": 0.0,
+          "max_abs": 0.0,
+          "finite_a": true,
+          "finite_b": true,
+          "shape_a": [
+            1,
+            3,
+            1,
+            8,
+            4
+          ],
+          "shape_b": [
+            1,
+            3,
+            1,
+            8,
+            4
+          ]
+        },
+        "6": {
+          "equal": true,
+          "allclose_1e3": true,
+          "mae": 0.0,
+          "max_abs": 0.0,
+          "finite_a": true,
+          "finite_b": true,
+          "shape_a": [
+            1,
+            3,
+            1,
+            4,
+            8
+          ],
+          "shape_b": [
+            1,
+            3,
+            1,
+            4,
+            8
+          ]
+        },
+        "7": {
+          "equal": true,
+          "allclose_1e3": true,
+          "mae": 0.0,
+          "max_abs": 0.0,
+          "finite_a": true,
+          "finite_b": true,
+          "shape_a": [
+            1,
+            3,
+            1,
+            4,
+            8
+          ],
+          "shape_b": [
+            1,
+            3,
+            1,
+            4,
+            8
+          ]
+        },
+        "8": {
+          "equal": true,
+          "allclose_1e3": true,
+          "mae": 0.0,
+          "max_abs": 0.0,
+          "finite_a": true,
+          "finite_b": true,
+          "shape_a": [
+            1,
+            3,
+            1,
+            4,
+            4
+          ],
+          "shape_b": [
+            1,
+            3,
+            1,
+            4,
+            4
+          ]
+        }
+      },
+      "images": {
+        "serving_merged": {
+          "path": "/data/z00896694/exp/omni-5pr-20261211/evidence/pr4/images/serving_merged_K2_graph0.png",
+          "shape": [
+            3,
+            16,
+            16
+          ],
+          "value_min": -0.7371881604194641,
+          "value_max": 0.5959727168083191,
+          "scale": 32
+        },
+        "native_merged": {
+          "path": "/data/z00896694/exp/omni-5pr-20261211/evidence/pr4/images/native_merged_K2_graph0.png",
+          "shape": [
+            3,
+            16,
+            16
+          ],
+          "value_min": -0.7371881604194641,
+          "value_max": 0.5959727168083191,
+          "scale": 32
+        },
+        "side_by_side": "/data/z00896694/exp/omni-5pr-20261211/evidence/pr4/images/side_by_side_K2_graph0_x32.png"
+      },
+      "runner_last_run": {
+        "tiles": 9,
+        "batch_size": 2,
+        "full_batches": 4,
+        "tail_batches": 1,
+        "eager_batches": 5,
+        "graph_batches": 0,
+        "units": 5,
+        "selected_n": 4,
+        "active_slots": 1,
+        "streams_used": 1,
+        "prepared": true,
+        "generation": 0,
+        "fallback_reason": "signature_miss",
+        "mode": "eager",
+        "capture_peak_bytes": null
+      }
+    },
+    {
+      "K": 1,
+      "graph": true,
+      "selected_n": 4,
+      "tile_mae_max": 0.0,
+      "tile_max_abs_max": 0.0,
+      "merged_vs_native": {
+        "equal": true,
+        "allclose_1e3": true,
+        "mae": 0.0,
+        "max_abs": 0.0,
+        "finite_a": true,
+        "finite_b": true,
+        "shape_a": [
+          1,
+          3,
+          1,
+          16,
+          16
+        ],
+        "shape_b": [
+          1,
+          3,
+          1,
+          16,
+          16
+        ]
+      },
+      "per_tile": {
+        "0": {
+          "equal": true,
+          "allclose_1e3": true,
+          "mae": 0.0,
+          "max_abs": 0.0,
+          "finite_a": true,
+          "finite_b": true,
+          "shape_a": [
+            1,
+            3,
+            1,
+            8,
+            8
+          ],
+          "shape_b": [
+            1,
+            3,
+            1,
+            8,
+            8
+          ]
+        },
+        "1": {
+          "equal": true,
+          "allclose_1e3": true,
+          "mae": 0.0,
+          "max_abs": 0.0,
+          "finite_a": true,
+          "finite_b": true,
+          "shape_a": [
+            1,
+            3,
+            1,
+            8,
+            8
+          ],
+          "shape_b": [
+            1,
+            3,
+            1,
+            8,
+            8
+          ]
+        },
+        "2": {
+          "equal": true,
+          "allclose_1e3": true,
+          "mae": 0.0,
+          "max_abs": 0.0,
+          "finite_a": true,
+          "finite_b": true,
+          "shape_a": [
+            1,
+            3,
+            1,
+            8,
+            4
+          ],
+          "shape_b": [
+            1,
+            3,
+            1,
+            8,
+            4
+          ]
+        },
+        "3": {
+          "equal": true,
+          "allclose_1e3": true,
+          "mae": 0.0,
+          "max_abs": 0.0,
+          "finite_a": true,
+          "finite_b": true,
+          "shape_a": [
+            1,
+            3,
+            1,
+            8,
+            8
+          ],
+          "shape_b": [
+            1,
+            3,
+            1,
+            8,
+            8
+          ]
+        },
+        "4": {
+          "equal": true,
+          "allclose_1e3": true,
+          "mae": 0.0,
+          "max_abs": 0.0,
+          "finite_a": true,
+          "finite_b": true,
+          "shape_a": [
+            1,
+            3,
+            1,
+            8,
+            8
+          ],
+          "shape_b": [
+            1,
+            3,
+            1,
+            8,
+            8
+          ]
+        },
+        "5": {
+          "equal": true,
+          "allclose_1e3": true,
+          "mae": 0.0,
+          "max_abs": 0.0,
+          "finite_a": true,
+          "finite_b": true,
+          "shape_a": [
+            1,
+            3,
+            1,
+            8,
+            4
+          ],
+          "shape_b": [
+            1,
+            3,
+            1,
+            8,
+            4
+          ]
+        },
+        "6": {
+          "equal": true,
+          "allclose_1e3": true,
+          "mae": 0.0,
+          "max_abs": 0.0,
+          "finite_a": true,
+          "finite_b": true,
+          "shape_a": [
+            1,
+            3,
+            1,
+            4,
+            8
+          ],
+          "shape_b": [
+            1,
+            3,
+            1,
+            4,
+            8
+          ]
+        },
+        "7": {
+          "equal": true,
+          "allclose_1e3": true,
+          "mae": 0.0,
+          "max_abs": 0.0,
+          "finite_a": true,
+          "finite_b": true,
+          "shape_a": [
+            1,
+            3,
+            1,
+            4,
+            8
+          ],
+          "shape_b": [
+            1,
+            3,
+            1,
+            4,
+            8
+          ]
+        },
+        "8": {
+          "equal": true,
+          "allclose_1e3": true,
+          "mae": 0.0,
+          "max_abs": 0.0,
+          "finite_a": true,
+          "finite_b": true,
+          "shape_a": [
+            1,
+            3,
+            1,
+            4,
+            4
+          ],
+          "shape_b": [
+            1,
+            3,
+            1,
+            4,
+            4
+          ]
+        }
+      },
+      "images": {
+        "serving_merged": {
+          "path": "/data/z00896694/exp/omni-5pr-20261211/evidence/pr4/images/serving_merged_K1_graph1.png",
+          "shape": [
+            3,
+            16,
+            16
+          ],
+          "value_min": -0.7371881604194641,
+          "value_max": 0.5959727168083191,
+          "scale": 32
+        },
+        "native_merged": {
+          "path": "/data/z00896694/exp/omni-5pr-20261211/evidence/pr4/images/native_merged_K1_graph1.png",
+          "shape": [
+            3,
+            16,
+            16
+          ],
+          "value_min": -0.7371881604194641,
+          "value_max": 0.5959727168083191,
+          "scale": 32
+        },
+        "side_by_side": "/data/z00896694/exp/omni-5pr-20261211/evidence/pr4/images/side_by_side_K1_graph1_x32.png"
+      },
+      "runner_last_run": {
+        "tiles": 9,
+        "batch_size": 1,
+        "full_batches": 9,
+        "tail_batches": 0,
+        "eager_batches": 5,
+        "graph_batches": 4,
+        "units": 9,
+        "selected_n": 4,
+        "active_slots": 1,
+        "streams_used": 1,
+        "prepared": true,
+        "generation": 0,
+        "fallback_reason": "signature_miss",
+        "mode": "mixed",
+        "capture_peak_bytes": 29360128
+      }
+    }
+  ],
+  "images": {},
+  "e2e_note": "Owner e2e P=1/P=4 not executed in this dump script; see separate e2e status."
+}

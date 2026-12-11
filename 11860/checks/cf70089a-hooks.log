@@ -1,0 +1,47 @@
+cf70089a87dd00dcab2b7c2db2bafee8a278c62b
+check yaml.........................................................(no files to check)Skipped
+debug statements (python)..............................................................Passed
+fix end of files.......................................................................Passed
+mixed line ending......................................................................Passed
+trim trailing whitespace...............................................................Passed
+ruff check.............................................................................Passed
+ruff format............................................................................Passed
+typos..................................................................................Passed
+Lint GitHub Actions workflow files.................................(no files to check)Skipped
+markdownlint-cli2..................................................(no files to check)Skipped
+Run mypy for Python 3.10...............................................................Failed
+- hook id: mypy-3.10
+- exit code: 1
+
+vllm_omni/diffusion/distributed/autoencoders/autoencoder_kl_hunyuan.py:47: error: Need type annotation for "tiletask_list" (hint: "tiletask_list: list[<type>] = ...")  [var-annotated]
+vllm_omni/diffusion/distributed/autoencoders/autoencoder_kl_hunyuan.py:92: error: Need type annotation for "tiletask_list" (hint: "tiletask_list: list[<type>] = ...")  [var-annotated]
+vllm_omni/diffusion/worker/diffusion_worker.py:699: error: "OmniDiffusionConfig" has no attribute "weight_sharing"  [attr-defined]
+vllm_omni/diffusion/worker/diffusion_worker.py:782: error: Argument 1 to "_flashinfer_autotune_cache_path" has incompatible type "Any | None"; expected "OmniDiffusionConfig"  [arg-type]
+Found 4 errors in 2 files (checked 15 source files)
+Success: no issues found in 16 source files
+$ mypy --python-version 3.10 
+$ mypy --python-version 3.10 --follow-imports skip tests
+
+Ensure test files have CI marks (no direct SKU or bare platform).......................Passed
+Ratchet TTS per-model branches out of serving_speech.py............(no files to check)Skipped
+- hook id: check-tts-adapter-migration
+Lint shell scripts.................................................(no files to check)Skipped
+Check SPDX headers.....................................................................Failed
+- hook id: check-spdx-header
+- exit code: 1
+- files were modified by this hook
+
+The following files are missing the SPDX header:
+  vllm_omni/diffusion/distributed/autoencoders/autoencoder_kl_hunyuan.py
+
+Check forbidden imports................................................................Passed
+Prevent new torch.cuda API calls.......................................................Passed
+Validate Buildkite Pipelines.......................................(no files to check)Skipped
+Suggestion.............................................................................Passed
+- hook id: suggestion
+- duration: 0s
+
+To bypass all the pre-commit hooks, add --no-verify to git commit. To skip a specific hook, prefix the commit command with SKIP=<hook-id>.
+
+ vllm_omni/diffusion/distributed/autoencoders/autoencoder_kl_hunyuan.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)

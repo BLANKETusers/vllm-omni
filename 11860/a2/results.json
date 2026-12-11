@@ -1,0 +1,150 @@
+{
+  "head": "cf70089a87dd00dcab2b7c2db2bafee8a278c62b",
+  "device": "Ascend910B1",
+  "torch": "2.14.0+cpu",
+  "torch_npu": "2.14.0",
+  "cases": [
+    {
+      "k": 1,
+      "graph": true,
+      "dedicated": false,
+      "max_abs": 6.721913814544678e-05,
+      "admission": null
+    },
+    {
+      "k": 2,
+      "graph": false,
+      "dedicated": false,
+      "max_abs": 6.721913814544678e-05,
+      "admission": {
+        "generation": 0,
+        "prepared": {
+          "hunyuan-image3-rank0": {
+            "selected_n": 1,
+            "qualified_cap": 1,
+            "local_work_cap": 20,
+            "limit_bytes": 57314398208,
+            "peak_headroom_bytes": 1073741824,
+            "predicted_peak_bytes": 1679659721,
+            "measured_peak_bytes": 0,
+            "predicted_by_n": {
+              "1": 1679659721
+            },
+            "replicas": {
+              "((2, 16, 1, 4, 4), torch.float32, 'npu:0')": 1,
+              "((1, 16, 1, 4, 4), torch.float32, 'npu:0')": 1,
+              "((2, 16, 1, 4, 1), torch.float32, 'npu:0')": 1,
+              "((1, 16, 1, 4, 1), torch.float32, 'npu:0')": 1,
+              "((2, 16, 1, 1, 4), torch.float32, 'npu:0')": 1,
+              "((1, 16, 1, 1, 4), torch.float32, 'npu:0')": 1,
+              "((1, 16, 1, 1, 1), torch.float32, 'npu:0')": 1
+            },
+            "limited_by": "qualified_cap",
+            "fallback_reason": "concurrent_safe not declared"
+          }
+        },
+        "failed": {}
+      },
+      "last_run": {
+        "tiles": 9,
+        "batch_size": 2,
+        "full_batches": 4,
+        "tail_batches": 1,
+        "eager_batches": 5,
+        "graph_batches": 0,
+        "units": 5,
+        "selected_n": 1,
+        "active_slots": 1,
+        "streams_used": 1,
+        "prepared": true,
+        "generation": 0,
+        "fallback_reason": null,
+        "mode": "eager",
+        "capture_peak_bytes": null
+      },
+      "after_invalidation": {
+        "tiles": 9,
+        "batch_size": 2,
+        "full_batches": 4,
+        "tail_batches": 1,
+        "eager_batches": 5,
+        "graph_batches": 0,
+        "units": 5,
+        "selected_n": 1,
+        "active_slots": 1,
+        "streams_used": 1,
+        "prepared": false,
+        "generation": 1,
+        "fallback_reason": "unprepared",
+        "mode": "eager",
+        "capture_peak_bytes": null
+      }
+    },
+    {
+      "k": 1,
+      "graph": true,
+      "dedicated": true,
+      "max_abs": 6.721913814544678e-05,
+      "admission": {
+        "generation": 2,
+        "prepared": {
+          "hunyuan-image3-rank0": {
+            "selected_n": 4,
+            "qualified_cap": 4,
+            "local_work_cap": 36,
+            "limit_bytes": 57257205760,
+            "peak_headroom_bytes": 1073741824,
+            "predicted_peak_bytes": 2198956203,
+            "measured_peak_bytes": 1272971264,
+            "predicted_by_n": {
+              "4": 2198956203
+            },
+            "replicas": {
+              "((1, 16, 1, 4, 4), torch.float32, 'npu:0')": 4,
+              "((1, 16, 1, 4, 1), torch.float32, 'npu:0')": 4,
+              "((1, 16, 1, 1, 4), torch.float32, 'npu:0')": 4,
+              "((1, 16, 1, 1, 1), torch.float32, 'npu:0')": 1
+            },
+            "limited_by": "qualified_cap",
+            "fallback_reason": null
+          }
+        },
+        "failed": {}
+      },
+      "last_run": {
+        "tiles": 9,
+        "batch_size": 1,
+        "full_batches": 9,
+        "tail_batches": 0,
+        "eager_batches": 5,
+        "graph_batches": 4,
+        "units": 9,
+        "selected_n": 4,
+        "active_slots": 1,
+        "streams_used": 1,
+        "prepared": true,
+        "generation": 2,
+        "fallback_reason": "signature_miss",
+        "mode": "mixed",
+        "capture_peak_bytes": 199229440
+      },
+      "after_invalidation": {
+        "tiles": 9,
+        "batch_size": 1,
+        "full_batches": 9,
+        "tail_batches": 0,
+        "eager_batches": 9,
+        "graph_batches": 0,
+        "units": 9,
+        "selected_n": 1,
+        "active_slots": 1,
+        "streams_used": 1,
+        "prepared": false,
+        "generation": 3,
+        "fallback_reason": "unprepared",
+        "mode": "eager",
+        "capture_peak_bytes": null
+      }
+    }
+  ]
+}
