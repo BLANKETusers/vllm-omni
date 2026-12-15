@@ -1,0 +1,197 @@
+{
+  "A1": {
+    "sha256_original_local_log": "3c6b0771859a917149f9130357e4d03804036a44e81d98f5810ad9d29146dff0",
+    "engine_startup_fields": [
+      "Initializing a V1 LLM engine (v0.35.0)",
+      " dtype=torch.bfloat16",
+      "max_seq_len=4096",
+      "tensor_parallel_size=4",
+      "enforce_eager=True",
+      "enable_prefix_caching=False",
+      "enable_chunked_prefill=True",
+      "CompilationMode.NONE",
+      "decoder_replay_cudagraph_capture_sizes': []",
+      "CUDAGraphMode.NONE",
+      "cudagraph_capture_sizes': []"
+    ],
+    "excerpts": [
+      "(MainProcess pid=668414) INFO 12-15 11:55:41 [model.py:1040] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.",
+      "(StageEngineCoreProc_stage0_replica0 pid=690935) INFO 12-15 12:00:55 [core.py:452] init engine (profile, create kv cache, warmup model) took 109.72 s",
+      "round=0 requests=8 duration=52.0017",
+      "round=1 requests=8 duration=7.3475",
+      "round=2 requests=8 duration=7.3230",
+      "round=3 requests=8 duration=7.2814",
+      "round=4 requests=8 duration=7.1477"
+    ]
+  },
+  "B1": {
+    "sha256_original_local_log": "9d4a15b3f986af0858b4144d65b94f8357ed5853e842b0091a5fd19172af81f1",
+    "engine_startup_fields": [
+      "Initializing a V1 LLM engine (v0.35.0)",
+      " dtype=torch.bfloat16",
+      "max_seq_len=4096",
+      "tensor_parallel_size=4",
+      "enforce_eager=False",
+      "enable_prefix_caching=False",
+      "enable_chunked_prefill=True",
+      "CompilationMode.VLLM_COMPILE",
+      "decoder_replay_cudagraph_capture_sizes': []",
+      "CUDAGraphMode.FULL",
+      "cudagraph_capture_sizes': [1, 2, 4, 8]"
+    ],
+    "excerpts": [
+      "(MainProcess pid=831124) INFO 12-15 12:03:55 [model.py:1040] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.",
+      "Capturing CUDA graphs (FULL): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 4/4 [00:02<00:00,  1.69it/s]",
+      "Capturing CUDA graphs (FULL): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 4/4 [00:02<00:00,  1.65it/s]",
+      "(Worker_TP1 pid=857487) INFO 12-15 12:07:24 [model_runner.py:1247] Graph capturing finished in 4 secs, took 0.33 GiB",
+      "(Worker_TP2 pid=857488) INFO 12-15 12:07:24 [model_runner.py:1247] Graph capturing finished in 4 secs, took 0.33 GiB",
+      "(Worker_TP3 pid=857490) INFO 12-15 12:07:24 [model_runner.py:1247] Graph capturing finished in 4 secs, took 0.33 GiB",
+      "(Worker_TP0 pid=857489) INFO 12-15 12:07:24 [model_runner.py:1247] Graph capturing finished in 5 secs, took 0.33 GiB",
+      "(StageEngineCoreProc_stage0_replica0 pid=848706) INFO 12-15 12:07:39 [core.py:445] init engine (profile, create kv cache, warmup model) took 71.37 s (compilation: 45.72 s)",
+      "round=0 requests=8 duration=2.5243",
+      "round=1 requests=8 duration=2.3724",
+      "round=2 requests=8 duration=2.3482",
+      "round=3 requests=8 duration=2.3524",
+      "round=4 requests=8 duration=2.3338"
+    ]
+  },
+  "check": {
+    "sha256_original_local_log": "cae9adcd27ea127a57f89baca00f3cae2f0f4152e2ff6c5f690ed55526535293",
+    "engine_startup_fields": [
+      "Initializing a V1 LLM engine (v0.35.0)",
+      " dtype=torch.bfloat16",
+      "max_seq_len=4096",
+      "tensor_parallel_size=4",
+      "enforce_eager=False",
+      "enable_prefix_caching=False",
+      "enable_chunked_prefill=True",
+      "CompilationMode.VLLM_COMPILE",
+      "decoder_replay_cudagraph_capture_sizes': []",
+      "CUDAGraphMode.FULL",
+      "cudagraph_capture_sizes': [1, 2, 4, 8]"
+    ],
+    "excerpts": [
+      "(MainProcess pid=923166) INFO 12-15 12:09:10 [model.py:1040] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.",
+      "Capturing CUDA graphs (FULL): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 4/4 [00:02<00:00,  1.72it/s]",
+      "Capturing CUDA graphs (FULL): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 4/4 [00:02<00:00,  1.67it/s]",
+      "(Worker_TP0 pid=948164) INFO 12-15 12:12:17 [model_runner.py:1247] Graph capturing finished in 4 secs, took 0.33 GiB",
+      "(Worker_TP1 pid=948162) INFO 12-15 12:12:17 [model_runner.py:1247] Graph capturing finished in 4 secs, took 0.33 GiB",
+      "(Worker_TP3 pid=948165) INFO 12-15 12:12:17 [model_runner.py:1247] Graph capturing finished in 4 secs, took 0.33 GiB",
+      "(Worker_TP2 pid=948163) INFO 12-15 12:12:17 [model_runner.py:1247] Graph capturing finished in 4 secs, took 0.33 GiB",
+      "(StageEngineCoreProc_stage0_replica0 pid=939554) INFO 12-15 12:12:31 [core.py:445] init engine (profile, create kv cache, warmup model) took 48.55 s (compilation: 24.17 s)",
+      "round=0 requests=8 duration=3.5628"
+    ]
+  },
+  "B2": {
+    "sha256_original_local_log": "8799fc5bf30d5aad7bd83c17b78ef8bd1c0d72ce0078df0213cc96093ec05881",
+    "engine_startup_fields": [
+      "Initializing a V1 LLM engine (v0.35.0)",
+      " dtype=torch.bfloat16",
+      "max_seq_len=4096",
+      "tensor_parallel_size=4",
+      "enforce_eager=False",
+      "enable_prefix_caching=False",
+      "enable_chunked_prefill=True",
+      "CompilationMode.VLLM_COMPILE",
+      "decoder_replay_cudagraph_capture_sizes': []",
+      "CUDAGraphMode.FULL",
+      "cudagraph_capture_sizes': [1, 2, 4, 8]"
+    ],
+    "excerpts": [
+      "(MainProcess pid=1005254) INFO 12-15 12:13:55 [model.py:1040] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.",
+      "Capturing CUDA graphs (FULL): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 4/4 [00:03<00:00,  1.46it/s]",
+      "Capturing CUDA graphs (FULL): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 4/4 [00:03<00:00,  1.32it/s]",
+      "(Worker_TP0 pid=1029487) INFO 12-15 12:17:17 [model_runner.py:1247] Graph capturing finished in 5 secs, took 0.33 GiB",
+      "(Worker_TP1 pid=1029489) INFO 12-15 12:17:17 [model_runner.py:1247] Graph capturing finished in 5 secs, took 0.33 GiB",
+      "(Worker_TP3 pid=1029490) INFO 12-15 12:17:17 [model_runner.py:1247] Graph capturing finished in 5 secs, took 0.33 GiB",
+      "(Worker_TP2 pid=1029488) INFO 12-15 12:17:17 [model_runner.py:1247] Graph capturing finished in 5 secs, took 0.33 GiB",
+      "(StageEngineCoreProc_stage0_replica0 pid=1020965) INFO 12-15 12:17:31 [core.py:445] init engine (profile, create kv cache, warmup model) took 52.63 s (compilation: 24.77 s)",
+      "round=0 requests=8 duration=3.2083",
+      "round=1 requests=8 duration=3.0155",
+      "round=2 requests=8 duration=2.7535",
+      "round=3 requests=8 duration=3.0374",
+      "round=4 requests=8 duration=2.7410"
+    ]
+  },
+  "A2": {
+    "sha256_original_local_log": "3cec163edbb2eb299522d38b0537ee88a25eb9039eab329429923dfaae4af892",
+    "engine_startup_fields": [
+      "Initializing a V1 LLM engine (v0.35.0)",
+      " dtype=torch.bfloat16",
+      "max_seq_len=4096",
+      "tensor_parallel_size=4",
+      "enforce_eager=True",
+      "enable_prefix_caching=False",
+      "enable_chunked_prefill=True",
+      "CompilationMode.NONE",
+      "decoder_replay_cudagraph_capture_sizes': []",
+      "CUDAGraphMode.NONE",
+      "cudagraph_capture_sizes': []"
+    ],
+    "excerpts": [
+      "(MainProcess pid=1099776) INFO 12-15 12:19:04 [model.py:1040] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.",
+      "(StageEngineCoreProc_stage0_replica0 pid=1117067) INFO 12-15 12:21:57 [core.py:452] init engine (profile, create kv cache, warmup model) took 20.37 s",
+      "round=0 requests=8 duration=7.5294",
+      "round=1 requests=8 duration=7.5541",
+      "round=2 requests=8 duration=7.5746",
+      "round=3 requests=8 duration=7.5426",
+      "round=4 requests=8 duration=7.2533"
+    ]
+  },
+  "A3": {
+    "sha256_original_local_log": "42290703903c0c69de6a5159859f584bca3ee872d9611283abbd7cd5e3c3d277",
+    "engine_startup_fields": [
+      "Initializing a V1 LLM engine (v0.35.0)",
+      " dtype=torch.bfloat16",
+      "max_seq_len=4096",
+      "tensor_parallel_size=4",
+      "enforce_eager=True",
+      "enable_prefix_caching=False",
+      "enable_chunked_prefill=True",
+      "CompilationMode.NONE",
+      "decoder_replay_cudagraph_capture_sizes': []",
+      "CUDAGraphMode.NONE",
+      "cudagraph_capture_sizes': []"
+    ],
+    "excerpts": [
+      "(MainProcess pid=1186210) INFO 12-15 12:23:59 [model.py:1040] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.",
+      "(StageEngineCoreProc_stage0_replica0 pid=1204108) INFO 12-15 12:26:55 [core.py:452] init engine (profile, create kv cache, warmup model) took 23.22 s",
+      "round=0 requests=8 duration=7.4707",
+      "round=1 requests=8 duration=7.2336",
+      "round=2 requests=8 duration=7.1586",
+      "round=3 requests=8 duration=7.1450",
+      "round=4 requests=8 duration=7.2535"
+    ]
+  },
+  "B3": {
+    "sha256_original_local_log": "0249b88f555522394c1f0041fa5b3f9b291e8c45ed0df6ffdad0c58463837dc9",
+    "engine_startup_fields": [
+      "Initializing a V1 LLM engine (v0.35.0)",
+      " dtype=torch.bfloat16",
+      "max_seq_len=4096",
+      "tensor_parallel_size=4",
+      "enforce_eager=False",
+      "enable_prefix_caching=False",
+      "enable_chunked_prefill=True",
+      "CompilationMode.VLLM_COMPILE",
+      "decoder_replay_cudagraph_capture_sizes': []",
+      "CUDAGraphMode.FULL",
+      "cudagraph_capture_sizes': [1, 2, 4, 8]"
+    ],
+    "excerpts": [
+      "(MainProcess pid=1275122) INFO 12-15 12:28:55 [model.py:1040] All limits of multimodal modalities supported by the model are set to 0, running in text-only mode.",
+      "Capturing CUDA graphs (FULL): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 4/4 [00:02<00:00,  1.64it/s]",
+      "Capturing CUDA graphs (FULL): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 4/4 [00:02<00:00,  1.57it/s]",
+      "(Worker_TP2 pid=1299727) INFO 12-15 12:32:11 [model_runner.py:1247] Graph capturing finished in 5 secs, took 0.33 GiB",
+      "(Worker_TP3 pid=1299729) INFO 12-15 12:32:11 [model_runner.py:1247] Graph capturing finished in 5 secs, took 0.33 GiB",
+      "(Worker_TP1 pid=1299726) INFO 12-15 12:32:11 [model_runner.py:1247] Graph capturing finished in 5 secs, took 0.33 GiB",
+      "(Worker_TP0 pid=1299728) INFO 12-15 12:32:12 [model_runner.py:1247] Graph capturing finished in 6 secs, took 0.33 GiB",
+      "(StageEngineCoreProc_stage0_replica0 pid=1290376) INFO 12-15 12:32:26 [core.py:445] init engine (profile, create kv cache, warmup model) took 54.03 s (compilation: 25.36 s)",
+      "round=0 requests=8 duration=2.5822",
+      "round=1 requests=8 duration=2.4094",
+      "round=2 requests=8 duration=2.5876",
+      "round=3 requests=8 duration=2.4331",
+      "round=4 requests=8 duration=2.5349"
+    ]
+  }
+}

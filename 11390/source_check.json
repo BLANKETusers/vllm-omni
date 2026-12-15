@@ -1,0 +1,36 @@
+{
+  "sha": "6d47eb1d3e69642a82a94b570d7b4b03bdf76271",
+  "files": {
+    "vllm_omni/__init__.py": "83da5614ff042cc06b0627134ba1af25218e3ec1456f535ae3beede4c26b271a",
+    "vllm_omni/version.py": "a5e33e06f342ae25d09643e606097a12c22e1424e1aa23a0df1970f804013965",
+    "vllm_omni/model_executor/models/hunyuan_image3/hunyuan_image3.py": "d428cda1ebea710883b43d615d0208443240be080519210dd25c6623e58a161c",
+    "vllm_omni/worker_v2/omni_model_runner.py": "363335e5a52d355da0441e35da509ec9badf2d470e8c97b2889732f9be64cd72",
+    "vllm_omni/engine/stage_init_utils.py": "2cfacd08172e4cbd6446c90b1e995386b0d57e7697474f9a39fc1df70d86da04",
+    "vllm_omni/config/omni_config.py": "d658a709c19b61727f20fba8e2e515f73ff28c077bb8ae43a781a5c2572f6e90",
+    "vllm_omni/config/stage_config.py": "c8adf6d0cf8fe284eb843e0d73bca4c0e6a88e8cbac32d93a31bdfa75885e5e0",
+    "vllm_omni/model_executor/models/hunyuan_image3/_hunyuan_v1_vendored.py": "b9c5a2c87600fb4e3552c297bac6d8eeace7ea83cfb50831bf2226461917c19d",
+    "vllm_omni/deploy/hunyuan_image3_ar.yaml": "b6d35fea40fc4ba10bbbdacc317b20de97d20a9fa899e5f79be8e6d8b55cd0b6",
+    "vllm_omni/deploy/hunyuan_image3_ar_a2_graph.yaml": "bba586174a1d0efe1825410464605514b66e53b3fbb54a46cccd1f078e37a657"
+  },
+  "version_module": {
+    "label": "0.34.0rc2.dev334+g129da3620.npu",
+    "from_checkout": false,
+    "loader": "_EditableFinder"
+  },
+  "runtime": {
+    "vllm": [],
+    "vllm_ascend": [
+      "__version__: str",
+      "__version__ = version = '0.30.0.post2.dev232+ge1ee54b6c'"
+    ],
+    "torch": [
+      "__version__ = '2.13.0+cpu'",
+      "git_version = 'cf30153c4c131c8164ee7798e5022d810682e2cb'"
+    ],
+    "torch_npu": [
+      "__version__ = '2.13.0.post1'",
+      "git_version = 'e568407cc830272b953fe02978508486cf0c0129'"
+    ]
+  },
+  "python": "3.12.13"
+}

@@ -1,0 +1,124 @@
+{
+  "runs": {
+    "A1": {
+      "revision": "6d47eb1d3e69642a82a94b570d7b4b03bdf76271",
+      "throughput": 35.15794582642408,
+      "samples": [
+        34.95833373353234,
+        35.15794582642408,
+        35.81591656856055
+      ],
+      "matches": [
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "held_exact": true,
+      "returned_text_exact": true
+    },
+    "B1": {
+      "revision": "6d47eb1d3e69642a82a94b570d7b4b03bdf76271",
+      "throughput": 109.01817191849726,
+      "samples": [
+        109.01817191849726,
+        108.82580203653092,
+        109.69306388342049
+      ],
+      "matches": [
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "held_exact": true,
+      "returned_text_exact": true
+    },
+    "B2": {
+      "revision": "6d47eb1d3e69642a82a94b570d7b4b03bdf76271",
+      "throughput": 92.97113074270307,
+      "samples": [
+        92.97113074270307,
+        84.28380201003289,
+        93.39747744696308
+      ],
+      "matches": [
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "held_exact": true,
+      "returned_text_exact": true
+    },
+    "A2": {
+      "revision": "6d47eb1d3e69642a82a94b570d7b4b03bdf76271",
+      "throughput": 33.94035334818726,
+      "samples": [
+        33.79735892120369,
+        33.94035334818726,
+        35.29411214060489
+      ],
+      "matches": [
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "held_exact": true,
+      "returned_text_exact": true
+    },
+    "A3": {
+      "revision": "6d47eb1d3e69642a82a94b570d7b4b03bdf76271",
+      "throughput": 35.76108383491774,
+      "samples": [
+        35.76108383491774,
+        35.82938171511761,
+        35.29346446532447
+      ],
+      "matches": [
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "held_exact": true,
+      "returned_text_exact": true
+    },
+    "B3": {
+      "revision": "6d47eb1d3e69642a82a94b570d7b4b03bdf76271",
+      "throughput": 100.99120282256278,
+      "samples": [
+        98.93379773118502,
+        105.21479689856233,
+        100.99120282256278
+      ],
+      "matches": [
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "held_exact": true,
+      "returned_text_exact": true
+    }
+  },
+  "base_median": 35.15794582642408,
+  "candidate_median": 100.99120282256278,
+  "paired_changes_pct": [
+    210.08117612082202,
+    173.92505254418228,
+    182.40531883419376
+  ],
+  "paired_median_pct": 182.40531883419376,
+  "gain_pct": 187.25000977349367,
+  "spread_pct": 5.178716912869393,
+  "token_exact": true,
+  "qualified": true
+}
