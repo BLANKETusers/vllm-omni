@@ -1,0 +1,8 @@
+{
+  "tests/e2e/accuracy/test_hunyuan_image3.py": "f27d48d12c73f5de9c18e7990f28342696be13d23b71c6ce53c98cedd053b6c8",
+  "tests/assets/hunyuan_image3/it2i.jsonl": "8089a8367dab0a76ba0f8f2110e8ae88589b6eaf233ed2cc080d294344224101",
+  "tests/assets/hunyuan_image3/hunyuan_image_distill_ref.png": "52afeb58ffe406678b105215788e75064e66cb597c4265d2370a378782cf0a26",
+  "tests/assets/hunyuan_image3/hunyuan_image_distill_cot_ref.txt": "846e341fd4ed6cb5b2aae1cd6f1bc6ddd7f650f8fef1d8e669b178cab24848cb",
+  "vllm_omni/model_executor/models/hunyuan_image3/_hunyuan_v1_vendored.py": "cdb49c80a43e31b516d2101541b267ab0888d807d6b075df5e8e3281cb78e444",
+  "vllm_omni/model_executor/models/hunyuan_image3/hunyuan_image3.py": "652b15859307eaec859d34a353ef05cebeeef3e115616c19dd35a542a9cf2d89"
+}

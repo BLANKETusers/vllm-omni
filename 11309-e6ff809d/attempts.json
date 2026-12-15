@@ -1,0 +1,51 @@
+[
+  {
+    "suite": {
+      "errors": "1",
+      "tests": "1",
+      "skipped": "0",
+      "failures": "0",
+      "time": "72.059"
+    },
+    "testcase": {
+      "classname": "tests.e2e.accuracy.test_hunyuan_image3",
+      "name": "test_hunyuan_image3_ar_tp2_dit_tp2_it2i_online[omni_server_function0]",
+      "time": "55.161"
+    },
+    "exit": 1,
+    "openai": "2.48.0",
+    "error_line": "ModuleNotFoundError: No module named 'openai.types.live'"
+  },
+  {
+    "suite": {
+      "errors": "0",
+      "tests": "1",
+      "skipped": "0",
+      "failures": "0",
+      "time": "1062.328"
+    },
+    "testcase": {
+      "classname": "tests.e2e.accuracy.test_hunyuan_image3",
+      "name": "test_hunyuan_image3_ar_tp2_dit_tp2_it2i_offline[omni_runner_function0]",
+      "time": "1046.653"
+    },
+    "exit": 0,
+    "openai": "2.48.0"
+  },
+  {
+    "suite": {
+      "errors": "0",
+      "tests": "1",
+      "skipped": "0",
+      "failures": "0",
+      "time": "650.247"
+    },
+    "testcase": {
+      "classname": "tests.e2e.accuracy.test_hunyuan_image3",
+      "name": "test_hunyuan_image3_ar_tp2_dit_tp2_it2i_online[omni_server_function0]",
+      "time": "629.360"
+    },
+    "exit": 0,
+    "openai": "3.18.0"
+  }
+]
