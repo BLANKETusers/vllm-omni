@@ -1,0 +1,2 @@
+CPU upstream RoPE class vs imported candidate 240 checks passed for packed and plain Q/K bytes, V bytes and aliasing
+4/4 Dynamo CPU eager fullgraph smoke passed
