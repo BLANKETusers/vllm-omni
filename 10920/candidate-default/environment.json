@@ -1,0 +1,19 @@
+{
+  "arm": "candidate-default",
+  "sha": "c96a3d8899dbe45745487c8f0c8e2cbaaaed69b4",
+  "model": "tencent/HunyuanImage-3.0-Instruct",
+  "devices": "2,4,5,6",
+  "torch": "2.14.0",
+  "vllm": "0.35.0",
+  "gpus": [
+    "NVIDIA L20X",
+    "NVIDIA L20X",
+    "NVIDIA L20X",
+    "NVIDIA L20X"
+  ],
+  "torch_cuda": "13.0",
+  "diffusers": "0.42.1",
+  "flashinfer": "0.7.6.post1",
+  "source_test_sha256": "599126932bb893bb854e0251a0ca1c5a0c85fe637591ab579a17a71dd8bf2202",
+  "revision": "2ec2c78bee7d4b94157341fba86c4c2c7b1858b2"
+}

@@ -1,0 +1,10 @@
+PASS CUDA QKV tests
+2026-12-15T01:13:49+00:00 start candidate-opt-in c96a3d8899dbe45745487c8f0c8e2cbaaaed69b4
+PASS candidate-opt-in
+2026-12-15T01:18:26+00:00 start upstream-default da386ddd4ff305a6338dbe070acd82c567bf4268
+PASS upstream-default
+2026-12-15T01:21:15+00:00 start candidate-default c96a3d8899dbe45745487c8f0c8e2cbaaaed69b4
+PASS candidate-default
+2026-12-15T01:23:51+00:00 start upstream-repeat da386ddd4ff305a6338dbe070acd82c567bf4268
+PASS upstream-repeat
+exit=0
