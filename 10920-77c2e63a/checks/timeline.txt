@@ -1,0 +1,11 @@
+UTC=2026-12-15T16:00:19+00:00 devices=3,5,6,7
+PASS CUDA QKV tests
+2026-12-15T16:04:24+00:00 start candidate-opt-in 77c2e63ac74b51e1833bffdf55c90404be8437ac
+PASS candidate-opt-in
+2026-12-15T16:18:38+00:00 start upstream-default 2e5f76165c4239f02e345430e63ccf2dfa2e52a1
+PASS upstream-default
+2026-12-15T16:21:07+00:00 start candidate-default 77c2e63ac74b51e1833bffdf55c90404be8437ac
+PASS candidate-default
+2026-12-15T16:29:12+00:00 start upstream-repeat 2e5f76165c4239f02e345430e63ccf2dfa2e52a1
+PASS upstream-repeat
+exit=0

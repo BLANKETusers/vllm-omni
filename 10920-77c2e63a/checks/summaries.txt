@@ -1,0 +1,12 @@
+focused.txt
+56 passed, 973 deselected, 19 warnings in 18.18s
+full.txt
+280 passed, 20 warnings in 18.03s
+collect.txt
+2 tests collected in 11.47s
+config-xpu.txt
+8 passed, 41 deselected, 18 warnings in 10.38s
+cli-projection.txt
+13 passed, 19 warnings in 14.57s
+gpu-unit.log
+3 passed, 97 deselected, 21 warnings in 163.01s (0:02:43)
