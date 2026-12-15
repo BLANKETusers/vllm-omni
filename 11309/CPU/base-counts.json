@@ -1,0 +1,48 @@
+[
+  {
+    "tokens": 8,
+    "sha": "6b1b94eb996eac774b117a457399ded1637be0fa",
+    "observed_calls": {
+      "aten._to_copy.default": 66,
+      "aten.slice.Tensor": 130,
+      "aten.unsqueeze.default": 6,
+      "aten.mul.Tensor": 130,
+      "aten.stack.default": 1,
+      "aten.view.default": 161,
+      "aten.cat.default": 65,
+      "aten.cos.default": 1,
+      "aten.sin.default": 1,
+      "aten.split_with_sizes.default": 32,
+      "aten.neg.default": 64,
+      "aten.add.Tensor": 64
+    },
+    "trig_elements": {
+      "aten.cos.default": 1024,
+      "aten.sin.default": 1024
+    },
+    "output_hash": "f89e2187faf23634decfacb450deb98bdabba3673a5272caa1ba3821ddd0049d"
+  },
+  {
+    "tokens": 128,
+    "sha": "6b1b94eb996eac774b117a457399ded1637be0fa",
+    "observed_calls": {
+      "aten._to_copy.default": 66,
+      "aten.slice.Tensor": 130,
+      "aten.unsqueeze.default": 6,
+      "aten.mul.Tensor": 130,
+      "aten.stack.default": 1,
+      "aten.view.default": 161,
+      "aten.cat.default": 65,
+      "aten.cos.default": 1,
+      "aten.sin.default": 1,
+      "aten.split_with_sizes.default": 32,
+      "aten.neg.default": 64,
+      "aten.add.Tensor": 64
+    },
+    "trig_elements": {
+      "aten.cos.default": 16384,
+      "aten.sin.default": 16384
+    },
+    "output_hash": "7fb1530deaf4bdbfc9da9353075265574be78c96552111382593e50168bf700b"
+  }
+]

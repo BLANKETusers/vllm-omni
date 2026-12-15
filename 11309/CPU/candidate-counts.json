@@ -1,0 +1,52 @@
+[
+  {
+    "tokens": 8,
+    "sha": "e6ff809de59b8e6e0017b059320a50cc76290115",
+    "observed_calls": {
+      "aten._to_copy.default": 4,
+      "aten.slice.Tensor": 66,
+      "aten.unsqueeze.default": 6,
+      "aten.mul.Tensor": 66,
+      "aten.stack.default": 1,
+      "aten.view.default": 97,
+      "aten.cos.default": 1,
+      "aten.sin.default": 1,
+      "aten.cat.default": 35,
+      "aten.split.Tensor": 33,
+      "aten.neg.default": 1,
+      "aten.add.Tensor": 32,
+      "aten.split_with_sizes.default": 32,
+      "aten.clone.default": 64
+    },
+    "trig_elements": {
+      "aten.cos.default": 512,
+      "aten.sin.default": 512
+    },
+    "output_hash": "f89e2187faf23634decfacb450deb98bdabba3673a5272caa1ba3821ddd0049d"
+  },
+  {
+    "tokens": 128,
+    "sha": "e6ff809de59b8e6e0017b059320a50cc76290115",
+    "observed_calls": {
+      "aten._to_copy.default": 4,
+      "aten.slice.Tensor": 66,
+      "aten.unsqueeze.default": 6,
+      "aten.mul.Tensor": 66,
+      "aten.stack.default": 1,
+      "aten.view.default": 97,
+      "aten.cos.default": 1,
+      "aten.sin.default": 1,
+      "aten.cat.default": 35,
+      "aten.split.Tensor": 33,
+      "aten.neg.default": 1,
+      "aten.add.Tensor": 32,
+      "aten.split_with_sizes.default": 32,
+      "aten.clone.default": 64
+    },
+    "trig_elements": {
+      "aten.cos.default": 8192,
+      "aten.sin.default": 8192
+    },
+    "output_hash": "7fb1530deaf4bdbfc9da9353075265574be78c96552111382593e50168bf700b"
+  }
+]
