@@ -1,0 +1,14 @@
+{
+  "commit": "edb4ce10467dfb768b0624b3fcec8770c1651ca0",
+  "snapshot": "c8ffd07206f1b843697606968196e8f59f8ff38c",
+  "tp": 1,
+  "vae_pp": 1,
+  "args": {
+    "name": "fp8default",
+    "arms": "native,k4g,k1g,native2",
+    "quant": "fp8",
+    "passes": 2,
+    "samples": 5,
+    "warm": 2
+  }
+}

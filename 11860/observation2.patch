@@ -1,0 +1,19 @@
+--- a/vllm_omni/diffusion/vae_tile_runner.py
++++ b/vllm_omni/diffusion/vae_tile_runner.py
+@@ -454,6 +454,8 @@
+         if prepared.selected_n == 1:
+             return 1, {}, None
+         if any(unit.signature not in prepared.replicas for unit in units):
++            if not getattr(self,"last_run",None):
++                print("PR11860_MISS", self.decoder_identity, "prepared", list(prepared.replicas), "requested", list(dict.fromkeys(u.signature for u in units)), flush=True)
+             return 1, {}, "signature_miss"
+         ready = len(units)
+         compatible = sum(prepared.replicas.values())
+@@ -532,6 +534,7 @@
+             "mode": ("mixed" if stats["graph"] < len(units) else "graph") if stats["graph"] else "eager",
+             "capture_peak_bytes": getattr(self.backend, "last_capture_peak_bytes", None),
+         }
++        print("PR11860_RUN", self.decoder_identity, self.contract.operation, self.last_run, flush=True)
+         return [(task.tile_id, outputs[task.tile_id]) for task in tasks]
+ 
+     def invalidate(self, reason: str = "manual", generation: int | None = None) -> None:
