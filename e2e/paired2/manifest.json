@@ -1,0 +1,14 @@
+{
+  "commit": "ada8ea58f0bf7a4c7858fec149183b7f8e22082c",
+  "snapshot": "c8ffd07206f1b843697606968196e8f59f8ff38c",
+  "tp": 1,
+  "vae_pp": 1,
+  "args": {
+    "name": "paired2",
+    "arms": "native,autog",
+    "quant": "fp8",
+    "passes": 1,
+    "samples": 3,
+    "warm": 1
+  }
+}

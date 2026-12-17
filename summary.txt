@@ -1,0 +1,13 @@
+native median ms [311.134839 629.830229 941.148963] peak reserved MiB 4478.0 max abs [0. 0.]
+auto median ms [272.1810285 550.522949  822.772393 ] peak reserved MiB 21770.0 max abs [0.05078125 0.00195312]
+autog median ms [270.7153545 549.101948  819.85528  ] peak reserved MiB 38540.0 max abs [0.05078125 0.00195312]
+native generate median ms 2102.431343 peak MB 87256.0
+native edit median ms 3027.815541 peak MB 87256.0
+autog generate median ms 2035.377282 peak MB 122960.0
+autog edit median ms 2822.687146 peak MB 122960.0
+test-1-0-edit.png MAE 0.3314 max 26.0 PSNR dB 52.16
+test-1-0-generate.png MAE 0.0024 max 1.0 PSNR dB 74.33
+test-1-1-edit.png MAE 1.1838 max 201.0 PSNR dB 31.22
+test-1-1-generate.png MAE 0.004 max 1.0 PSNR dB 72.14
+test-1-2-edit.png MAE 0.6803 max 130.0 PSNR dB 43.97
+test-1-2-generate.png MAE 0.0034 max 1.0 PSNR dB 72.87
