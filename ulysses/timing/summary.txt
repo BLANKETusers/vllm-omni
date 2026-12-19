@@ -1,0 +1,29 @@
+1-base
+   first 105.573 [94.202, 115.679]
+   grow 147.243 [129.895, 156.530]
+   refill 0.712 [0.702, 0.733]
+   reuse 0.177 [0.161, 0.208]
+2-ulysses
+   first 102.456 [94.675, 115.643]
+   grow 142.327 [132.253, 155.692]
+   refill 3.169 [2.259, 11.256]
+   reuse 0.170 [0.152, 0.187]
+3-ulysses
+   first 108.718 [96.380, 122.313]
+   grow 149.067 [132.127, 171.338]
+   refill 2.770 [2.502, 16.900]
+   reuse 0.202 [0.164, 0.229]
+4-base
+   first 101.675 [91.140, 112.755]
+   grow 140.530 [126.428, 169.883]
+   refill 0.704 [0.698, 0.715]
+   reuse 0.163 [0.149, 0.191]
+Before first/grow: matching idle bytes by stage, rank and trial across all runs. Range (MiB): 2049.9326171875 2050.0
+Minimum driver free before first or growth (GiB): 136.33197021484375
+base idle after growth in MiB: 2049.931640625 2049.98828125
+ulysses idle after growth in MiB: 1.931640625 1.98828125
+60 measured trials per revision, max across ranks per step, ms, median [p10, p90]
+first 102.495 [92.751, 115.679] 105.407 [94.837, 120.678] difference of medians +2.912
+grow 144.885 [126.840, 166.037] 145.668 [132.127, 164.052] difference of medians +0.782
+refill 0.706 [0.700, 0.722] 2.930 [2.313, 13.666] difference of medians +2.224
+reuse 0.169 [0.153, 0.205] 0.173 [0.155, 0.228] difference of medians +0.004
