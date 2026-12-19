@@ -1,0 +1,18 @@
+5cb32d90c5f9f0997ee56d7bb1e9a9c598602e62
+CVD=1
+2.14.0+cu130 NVIDIA L20X
+req=1 HTTP=200 seconds=0.967424
+req=2 HTTP=200 seconds=0.840838
+req=3 HTTP=200 seconds=0.847340
+req=4 HTTP=200 seconds=0.837713
+req=5 HTTP=200 seconds=0.828443
+1 25 (256, 384, 3) 6dc6c6430788b2283a0fb5099c63f737405e40dd21685b5f528e11fb9cea9a4f
+2 25 (256, 384, 3) ae8b97cdeccd005235cd0692d82c1a7a3229c432a1f795ce207c558089df0b78
+3 25 (256, 384, 3) 17bc08c5a7ebd9a0d78827b752fe2c5b51e09d7dd4db16de74d515931ab9ea2b
+4 25 (256, 384, 3) 159599c4aefacb494c1b79f6914e4ae5ea56fc116bd58abba7d605a656bf9b75
+5 25 (256, 384, 3) 159599c4aefacb494c1b79f6914e4ae5ea56fc116bd58abba7d605a656bf9b75
+Video sampling params: steps=5 guidance=None guidance_2=None seed=None
+Video sampling params: steps=5 guidance=None guidance_2=None seed=None
+Video sampling params: steps=5 guidance=None guidance_2=None seed=None
+Video sampling params: steps=5 guidance=None guidance_2=None seed=0
+Video sampling params: steps=5 guidance=None guidance_2=None seed=0

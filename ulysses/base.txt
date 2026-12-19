@@ -1,0 +1,11 @@
+6ca06f24c88e05ef55718f2d7407e31c7fbc8f04
+rank=1 NVIDIA L20X torch=2.14.0+cu130 peer=True
+rank=0 NVIDIA L20X torch=2.14.0+cu130 peer=True
+rank=1 warm free=141651 MiB cached=1 MiB
+rank=0 warm free=141651 MiB cached=1 MiB
+rank=1 before free=511 MiB cached=2049 MiB
+rank=0 before free=511 MiB cached=2049 MiB
+rank=1 growth failed: CUDA driver error: out of memory
+Returning 2 (CUDA_ERROR_OUT_OF_MEMORY) from cuMemCreate
+rank=0 growth failed: CUDA driver error: out of memory
+Returning 2 (CUDA_ERROR_OUT_OF_MEMORY) from cuMemCreate

@@ -1,0 +1,2 @@
+CE overlap rank=0: 18 bit-exact checks passed
+CE overlap rank=1: 18 bit-exact checks passed

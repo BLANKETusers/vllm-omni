@@ -1,0 +1,11 @@
+5a0050d7bf27600a1fe5544c665e91dfcdc40bf4
+rank=0 NVIDIA L20X torch=2.14.0+cu130 peer=True
+rank=1 NVIDIA L20X torch=2.14.0+cu130 peer=True
+rank=0 warm free=141651 MiB cached=1 MiB
+rank=1 warm free=141651 MiB cached=1 MiB
+rank=0 before free=511 MiB cached=2049 MiB
+rank=1 before free=511 MiB cached=2049 MiB
+rank=1 grown free=1683 MiB cached=1 MiB
+rank=0 grown free=1683 MiB cached=1 MiB
+rank=1 growth OK bytes=939528192 reuse OK
+rank=0 growth OK bytes=939528192 reuse OK
