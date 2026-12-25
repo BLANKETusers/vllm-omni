@@ -1,0 +1,10 @@
+FFmodel <experiment>/tbase/vllm_omni/diffusion/models/qwen_image_21/qwen_image_21_transformer.py
+RESULT 0 prefill compiled_graph_calls 8 blocks 32 unique_graphs 8 breaks 0 sha256 a5aea68719ac0086b40878a7751cfba563e2186a3afc3827eb9cfcd75812ee12
+RESULT 0 decode compiled_graph_calls 0 blocks 608 unique_graphs 8 breaks 0 sha256 f494a6f72aaaa80afc0a8482ac2b2712e46a4cca7764e234865f710f56673145
+RESULT 1 prefill compiled_graph_calls 8 blocks 32 unique_graphs 8 breaks 0 sha256 a5aea68719ac0086b40878a7751cfba563e2186a3afc3827eb9cfcd75812ee12
+RESULT 1 decode compiled_graph_calls 0 blocks 608 unique_graphs 8 breaks 0 sha256 f494a6f72aaaa80afc0a8482ac2b2712e46a4cca7764e234865f710f56673145
+E   assert False
+E   assert 6 == 2
+FAILED ../test_cache_control.py::test_each_block_gets_its_own_layer_cache - a...
+FAILED ../test_cache_control.py::test_regional_compile_does_not_recompile_per_block
+2 failed, 1 passed, 23 warnings in 73.56s (0:01:13)

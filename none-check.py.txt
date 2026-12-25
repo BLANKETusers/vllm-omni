@@ -1,0 +1,13 @@
+import torch
+from test_cache_control import _torch_sdpa, _stub_tp_group, _tiny_transformer
+@torch.no_grad()
+def test_none():
+    transformer=_tiny_transformer(3)
+    seen=[]
+    for b in transformer.transformer_blocks:
+        b.register_forward_pre_hook(lambda m,a,kw: seen.append(kw['kv_cache']),with_kwargs=True)
+    g=torch.Generator().manual_seed(1234)
+    x=dict(hidden_states=torch.randn(1,4,4,generator=g),encoder_hidden_states=torch.randn(1,2,8,generator=g),img_shapes=[[(1,2,2)]],img_mask=torch.tensor([[False,False,True]]),encoder_hidden_states_mask=None,attention_kwargs={'attn_path':'auto'},cache_branch='cond',return_dict=False,timestep=torch.tensor([1.0]))
+    out=transformer(**x,kv_cache=None)
+    assert seen==[None,None,None]
+    assert torch.isfinite(out[0]).all()

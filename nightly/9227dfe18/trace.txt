@@ -1,0 +1,15 @@
+collecting ... collected 4 items / 2 deselected / 2 selected
+Launching OmniServer with: /usr/local/bin/python -m vllm_omni.entrypoints.cli.main serve Qwen/Qwen-Image-2.1-Turbo --host 127.0.0.1 --port 60787 --omni --max-num-seqs 1 --no-enable-cuda-graph-decode --vae-fast-path channels_last --diffusion-attention-backend FLASH_ATTN --stage-init-timeout 600 --init-timeout 900
+(DiffusionWorker pid=3834084) INFO 12-25 14:02:08 [selector.py:93] Resolved diffusion attention backend 'FLASH_ATTN' for role='self' via attention_config.default
+(DiffusionWorker pid=3834084) INFO 12-25 14:02:17 [compile.py:103] Regional compilation applied to 32 module(s) for repeated blocks ['QwenImage21TransformerBlock'].
+  Running benchmark 1/2 for test_qwen_image_21_turbo_single_device
+Request throughput (req/s):              1.01
+Mean E2EL (ms):                          982.75
+Request throughput (req/s):              1.03
+Mean E2EL (ms):                          7625.64
+  Running benchmark 2/2 for test_qwen_image_21_turbo_single_device
+Request throughput (req/s):              0.73
+Mean E2EL (ms):                          1365.51
+Request throughput (req/s):              0.78
+Mean E2EL (ms):                          10026.98
+=========== 2 passed, 2 deselected, 20 warnings in 731.06s (0:12:11) ===========

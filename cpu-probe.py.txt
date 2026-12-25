@@ -1,0 +1,30 @@
+import torch, hashlib
+import test_cache_control as t
+from test_cache_control import _torch_sdpa, _stub_tp_group
+from torch._dynamo.utils import counters
+
+@torch.no_grad()
+def test_counts():
+    torch._dynamo.reset()
+    counters.clear()
+    calls=0
+    def compile_backend(gm, inputs):
+        def call(*a):
+            nonlocal calls
+            calls+=1
+            return gm(*a)
+        return call
+    model=t.regionally_compile(t._tiny_transformer(32), backend=compile_backend,dynamic=True)
+    print('model',type(model).forward.__code__.co_filename)
+    gen=torch.Generator().manual_seed(1234)
+    inputs=dict(hidden_states=torch.randn(1,4,4,generator=gen),encoder_hidden_states=torch.randn(1,2,8,generator=gen),img_shapes=[[(1,2,2)]],img_mask=torch.tensor([[False,False,True]]),encoder_hidden_states_mask=None,attention_kwargs={'attn_path':'auto'},cache_branch='cond',return_dict=False)
+    for req in range(2):
+        cache=t.QwenImage21KVCache({} for _ in range(32))
+        for phase,steps in [('prefill',range(1)),('decode',range(1,20))]:
+            calls=0
+            dig=hashlib.sha256()
+            for step in steps:
+                out=model(**inputs,timestep=torch.tensor([float(step+1)]),kv_cache=cache)
+                dig.update(out[0].detach().contiguous().numpy().tobytes())
+            print('RESULT',req,phase,'compiled_graph_calls',calls,'blocks',32*len(steps),'unique_graphs',counters['stats']['unique_graphs'],'breaks',sum(counters['graph_break'].values()),'sha256',dig.hexdigest(),flush=True)
+        assert all('key' in layer['cond'] for layer in cache)

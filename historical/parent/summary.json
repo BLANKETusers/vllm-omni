@@ -1,0 +1,42 @@
+{
+  "revision": "0255d30d912a68bf5249e310281345c4a2d3062f",
+  "model": "Qwen/Qwen-Image-2.1",
+  "checkpoint": "790c92633540aa0cb11d9abf19eb46d861714758",
+  "recompile_limit_warnings": 4,
+  "records": {
+    "bench1": {
+      "requests": 10,
+      "failed": 0,
+      "rps": 0.7357,
+      "ms": 1357.3506,
+      "p50_ms": 1343.65,
+      "p100_ms": 1403.64,
+      "mean_peak_memory_mb": 32460.0,
+      "max_peak_memory_mb": null,
+      "mean_profile_ms": {
+        "QwenImage21Pipeline.diffuse": 1275.275,
+        "QwenImage21Pipeline.vae.decode": 19.334,
+        "queue_wait_ms": 0.517,
+        "QwenImage21Pipeline.text_encoder.forward": 26.495
+      },
+      "mean_remainder_ms": 35.7296
+    },
+    "bench2": {
+      "requests": 10,
+      "failed": 0,
+      "rps": 0.7591,
+      "ms": 1315.5247,
+      "p50_ms": 1307.01,
+      "p100_ms": 1374.86,
+      "mean_peak_memory_mb": 32462.0,
+      "max_peak_memory_mb": null,
+      "mean_profile_ms": {
+        "QwenImage21Pipeline.diffuse": 1263.737,
+        "QwenImage21Pipeline.vae.decode": 19.115,
+        "queue_wait_ms": 0.435
+      },
+      "mean_remainder_ms": 32.2377
+    }
+  },
+  "images": {}
+}

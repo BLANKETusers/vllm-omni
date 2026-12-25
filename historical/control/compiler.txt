@@ -1,0 +1,8 @@
+(DiffusionWorker_SP3 pid=1013735) INFO 12-24 16:19:41 [selector.py:93] Resolved diffusion attention backend 'FLASH_ATTN' for role='self' via platform default
+(DiffusionWorker_SP1 pid=1013733) INFO 12-24 16:19:41 [selector.py:93] Resolved diffusion attention backend 'FLASH_ATTN' for role='self' via platform default
+(DiffusionWorker_SP0 pid=1013732) INFO 12-24 16:19:41 [selector.py:93] Resolved diffusion attention backend 'FLASH_ATTN' for role='self' via platform default
+(DiffusionWorker_SP2 pid=1013734) INFO 12-24 16:19:41 [selector.py:93] Resolved diffusion attention backend 'FLASH_ATTN' for role='self' via platform default
+(DiffusionWorker_SP1 pid=1013733) INFO 12-24 16:19:48 [compile.py:103] Regional compilation applied to 32 module(s) for repeated blocks ['QwenImage21TransformerBlock'].
+(DiffusionWorker_SP2 pid=1013734) INFO 12-24 16:19:48 [compile.py:103] Regional compilation applied to 32 module(s) for repeated blocks ['QwenImage21TransformerBlock'].
+(DiffusionWorker_SP3 pid=1013735) INFO 12-24 16:19:48 [compile.py:103] Regional compilation applied to 32 module(s) for repeated blocks ['QwenImage21TransformerBlock'].
+(DiffusionWorker_SP0 pid=1013732) INFO 12-24 16:19:48 [compile.py:103] Regional compilation applied to 32 module(s) for repeated blocks ['QwenImage21TransformerBlock'].

@@ -1,0 +1,98 @@
+{
+  "revision": "6dc01707adfa3a936444a583317f7026bc1bfd2e",
+  "model": "Qwen/Qwen-Image-2.1-Turbo",
+  "checkpoint": "fc13ba1986fcb905854dc8de2f52eee395f49b5b",
+  "recompile_limit_warnings": 1,
+  "records": {
+    "t2i1": {
+      "requests": 6,
+      "failed": 0,
+      "rps": 0.7162,
+      "ms": 1386.4754,
+      "p50_ms": 1320.55,
+      "p100_ms": 1758.78,
+      "mean_peak_memory_mb": 33754.0,
+      "max_peak_memory_mb": null,
+      "mean_profile_ms": {
+        "QwenImage21Pipeline.diffuse": 1234.203,
+        "QwenImage21Pipeline.vae.decode": 56.549,
+        "queue_wait_ms": 0.662,
+        "QwenImage21Pipeline.text_encoder.forward": 31.591
+      },
+      "mean_remainder_ms": 63.4704
+    },
+    "t2i8": {
+      "requests": 24,
+      "failed": 0,
+      "rps": 0.8378,
+      "ms": 8168.8521,
+      "p50_ms": 9458.45,
+      "p100_ms": 10412.11,
+      "mean_peak_memory_mb": 33756.0,
+      "max_peak_memory_mb": null,
+      "mean_profile_ms": {
+        "QwenImage21Pipeline.diffuse": 1100.041,
+        "QwenImage21Pipeline.vae.decode": 55.91,
+        "queue_wait_ms": 6935.198,
+        "QwenImage21Pipeline.text_encoder.forward": 35.244
+      },
+      "mean_remainder_ms": 42.4591
+    },
+    "edit1": {
+      "requests": 6,
+      "failed": 0,
+      "rps": 0.6142,
+      "ms": 1619.4447,
+      "p50_ms": 1608.46,
+      "p100_ms": 1765.45,
+      "mean_peak_memory_mb": 35308.0,
+      "max_peak_memory_mb": null,
+      "mean_profile_ms": {
+        "QwenImage21Pipeline.text_encoder.forward": 68.425,
+        "QwenImage21Pipeline.vae.encode": 25.096,
+        "QwenImage21Pipeline.diffuse": 1365.95,
+        "QwenImage21Pipeline.vae.decode": 55.1,
+        "queue_wait_ms": 0.456
+      },
+      "mean_remainder_ms": 104.4177
+    },
+    "edit8": {
+      "requests": 24,
+      "failed": 0,
+      "rps": 0.6617,
+      "ms": 10324.7134,
+      "p50_ms": 12012.61,
+      "p100_ms": 12332.04,
+      "mean_peak_memory_mb": 35308.0,
+      "max_peak_memory_mb": null,
+      "mean_profile_ms": {
+        "QwenImage21Pipeline.text_encoder.forward": 73.716,
+        "QwenImage21Pipeline.vae.encode": 25.166,
+        "QwenImage21Pipeline.diffuse": 1303.895,
+        "QwenImage21Pipeline.vae.decode": 55.109,
+        "queue_wait_ms": 8694.861
+      },
+      "mean_remainder_ms": 171.9664
+    }
+  },
+  "images": {
+    "seed476.png": {
+      "size": [
+        1024,
+        1024,
+        3
+      ],
+      "sha256": "fa3fdb70dd939676a3e7c972f1344ac23e3005c9822f987677dc7c9c23f0cf2a",
+      "RGB_pixel_sha256": "477af622c5bc5eb8a5ae838f432af1967ec159e311cb31210075329235692f87"
+    },
+    "edit477.png": {
+      "size": [
+        1024,
+        1024,
+        3
+      ],
+      "sha256": "d0f7ea61f20e1c52a8f6f2e97d98068ce5c23406646a5efca2e70dd4cddfc43c",
+      "RGB_pixel_sha256": "f696a969748f7766d223cd023c6abf86cb277359ee0fc518f54f22b047fe9b11"
+    }
+  }
+}

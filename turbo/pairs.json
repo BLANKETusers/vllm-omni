@@ -1,0 +1,16 @@
+{
+  "seed476.png": {
+    "identical_rgb": false,
+    "psnr_dB": 45.6087,
+    "ssim": 0.995587,
+    "mean_abs_diff_u8": 0.5655,
+    "max_abs_diff_u8": 71
+  },
+  "edit477.png": {
+    "identical_rgb": false,
+    "psnr_dB": 45.9138,
+    "ssim": 0.995479,
+    "mean_abs_diff_u8": 0.5516,
+    "max_abs_diff_u8": 43
+  }
+}

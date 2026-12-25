@@ -1,0 +1,4 @@
+(DiffusionWorker pid=3667262) INFO 12-25 13:47:12 [selector.py:93] Resolved diffusion attention backend 'FLASH_ATTN' for role='self' via attention_config.default
+(DiffusionWorker pid=3667262) INFO 12-25 13:47:40 [compile.py:103] Regional compilation applied to 32 module(s) for repeated blocks ['QwenImage21TransformerBlock'].
+[rank0]:W1225 13:48:04.407000 3667262 <user>/.local/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:2008] [0/8] torch._dynamo hit config.recompile_limit (8)
+[rank0]:W1225 13:48:04.407000 3667262 <user>/.local/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:2008] [0/8]    last reason: 0/7: self._layer_index == 7

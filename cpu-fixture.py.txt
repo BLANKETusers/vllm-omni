@@ -1,0 +1,5 @@
+import pytest
+@pytest.fixture(autouse=True)
+def cpu_detection(monkeypatch):
+    from vllm_omni.platforms import current_omni_platform
+    monkeypatch.setattr(type(current_omni_platform),'get_device_capability',classmethod(lambda cls,*args,**kwargs:None))

@@ -1,0 +1,61 @@
+{
+  "revision": "35d92688a09c763eb96abe2436523ac7938d73be",
+  "case_sha256": "a36b78f7bfa202765845af4806ec72679cf902c822e3024717222fd5f6546c29",
+  "model": "Qwen/Qwen-Image-2.1-Turbo",
+  "checkpoint": "fc13ba1986fcb905854dc8de2f52eee395f49b5b",
+  "recompile_limit_warnings": 0,
+  "records": {
+    "edit1": {
+      "requests": 20,
+      "failed": 0,
+      "rps": 0.71809161,
+      "ms": 1380.882726,
+      "p50_ms": 1353.83,
+      "p100_ms": 1519.63,
+      "mean_peak_memory_mb": 34620.0,
+      "max_peak_memory_mb": null,
+      "mean_profile_ms": {
+        "queue_wait_ms": 1.128
+      }
+    },
+    "edit8": {
+      "requests": 160,
+      "failed": 0,
+      "rps": 0.78102791,
+      "ms": 10009.271234,
+      "p50_ms": 10219.26,
+      "p100_ms": 10339.23,
+      "mean_peak_memory_mb": 34620.0,
+      "max_peak_memory_mb": null,
+      "mean_profile_ms": {
+        "queue_wait_ms": 8600.761
+      }
+    },
+    "t2i8": {
+      "requests": 160,
+      "failed": 0,
+      "rps": 1.02744296,
+      "ms": 7607.878892,
+      "p50_ms": 7748.06,
+      "p100_ms": 8119.62,
+      "mean_peak_memory_mb": 33650.0,
+      "max_peak_memory_mb": null,
+      "mean_profile_ms": {
+        "queue_wait_ms": 6544.578
+      }
+    },
+    "t2i1": {
+      "requests": 20,
+      "failed": 0,
+      "rps": 1.00583558,
+      "ms": 986.956921,
+      "p50_ms": 989.3,
+      "p100_ms": 1002.54,
+      "mean_peak_memory_mb": 33646.8,
+      "max_peak_memory_mb": null,
+      "mean_profile_ms": {
+        "queue_wait_ms": 0.491
+      }
+    }
+  }
+}

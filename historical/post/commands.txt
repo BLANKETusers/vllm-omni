@@ -1,0 +1,9 @@
+# Start a fresh server at the selected revision. Use a local snapshot of the listed model.
+export TORCH_LOGS=recompiles
+export TRITON_CACHE_DIR="$(mktemp -d)"
+python -m vllm_omni.entrypoints.cli.main serve Qwen/Qwen-Image-2.1 --host 127.0.0.1 --port 8090 --omni --ulysses-degree 4 --enable-diffusion-pipeline-profiler --stage-init-timeout 600 --init-timeout 900
+
+# Run from a second terminal after startup and the fixed sample request, when applicable.
+mkdir -p ./bench-results
+python -m vllm_omni.entrypoints.cli.main bench serve --omni --host 127.0.0.1 --port 8090 --model Qwen/Qwen-Image-2.1 --dataset-name random --tokenizer gpt2 --endpoint /v1/images/generations --random-input-len 8 --random-output-len 1 --percentile-metrics e2el --extra-body '{"width":512,"height":512,"num_inference_steps":20}' --max-concurrency 1 --num-prompts 10 --request-rate inf --num-warmups 2 --save-result --result-dir ./bench-results
+python -m vllm_omni.entrypoints.cli.main bench serve --omni --host 127.0.0.1 --port 8090 --model Qwen/Qwen-Image-2.1 --dataset-name random --tokenizer gpt2 --endpoint /v1/images/generations --random-input-len 8 --random-output-len 1 --percentile-metrics e2el --extra-body '{"width":512,"height":512,"num_inference_steps":20}' --max-concurrency 1 --num-prompts 10 --request-rate inf --num-warmups 2 --save-result --result-dir ./bench-results

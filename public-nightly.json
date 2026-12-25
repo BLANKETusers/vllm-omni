@@ -1,0 +1,162 @@
+{
+  "12.21": {
+    "build": 23137,
+    "job": "01a292e9-85e3-46c1-9b3b-6565bc108a0f",
+    "url": "https://buildkite.com/vllm/vllm-omni/builds/23137#01a292e9-85e3-46c1-9b3b-6565bc108a0f",
+    "created_at": "2026-12-20T10:05:07.376Z",
+    "sha": "8a0acdb26cb001a01437ca2099be771b25f47dd3",
+    "device": "vllm=0.35.0 commit=4cc0dd4cb95e7cbe783e2532778520cfda95b914 torch=2.14.0+cu132 cuda=13.2 cudnn=92501 device=NVIDIA H100 80GB HBM3",
+    "server": "/usr/bin/python -m vllm_omni.entrypoints.cli.main serve Qwen/Qwen-Image-2.1-Turbo --host 127.0.0.1 --port 8090 --omni --max-num-seqs 1 --no-enable-cuda-graph-decode --vae-fast-path channels_last --diffusion-attention-backend FLASH_ATTN --stage-init-timeout 600 --init-timeout 900",
+    "exit_status": 0,
+    "metrics": {
+      "t2i1": {
+        "rps": 0.9789708591392667,
+        "ms": 1012.2524808393791,
+        "mean_peak_memory_mb": 33538.8
+      },
+      "t2i8": {
+        "rps": 1.0084400751546425,
+        "ms": 7755.941751002683,
+        "mean_peak_memory_mb": 33542.0
+      },
+      "edit1": {
+        "rps": 0.7377699446329891,
+        "ms": 1347.1376129658893,
+        "mean_peak_memory_mb": 34512.0
+      },
+      "edit8": {
+        "rps": 0.7759253368729103,
+        "ms": 10077.607274489128,
+        "mean_peak_memory_mb": 34512.0
+      }
+    }
+  },
+  "12.22": {
+    "build": 23192,
+    "job": "01a29811-035d-4286-aeb4-f82e8512f503",
+    "url": "https://buildkite.com/vllm/vllm-omni/builds/23192#01a29811-035d-4286-aeb4-f82e8512f503",
+    "created_at": "2026-12-21T10:06:21.492Z",
+    "sha": "610c661e936aec54e61addbf5a8af645bae0a46d",
+    "device": "vllm=0.35.0 commit=4cc0dd4cb95e7cbe783e2532778520cfda95b914 torch=2.14.0+cu132 cuda=13.2 cudnn=92501 device=NVIDIA H100 80GB HBM3",
+    "server": "/usr/bin/python -m vllm_omni.entrypoints.cli.main serve Qwen/Qwen-Image-2.1-Turbo --host 127.0.0.1 --port 8090 --omni --max-num-seqs 1 --no-enable-cuda-graph-decode --vae-fast-path channels_last --diffusion-attention-backend FLASH_ATTN --stage-init-timeout 600 --init-timeout 900",
+    "exit_status": 0,
+    "metrics": {
+      "t2i1": {
+        "rps": 0.9441331737184423,
+        "ms": 1044.608675595373,
+        "mean_peak_memory_mb": 33538.8
+      },
+      "t2i8": {
+        "rps": 0.9980149833558601,
+        "ms": 7834.412685770076,
+        "mean_peak_memory_mb": 33542.0
+      },
+      "edit1": {
+        "rps": 0.735193074394352,
+        "ms": 1352.295058965683,
+        "mean_peak_memory_mb": 34512.0
+      },
+      "edit8": {
+        "rps": 0.7679557469676289,
+        "ms": 10182.936221547425,
+        "mean_peak_memory_mb": 34512.0
+      }
+    }
+  },
+  "12.23": {
+    "build": 23306,
+    "job": "01a29d36-674b-49a2-bb9b-85d67e41f17e",
+    "url": "https://buildkite.com/vllm/vllm-omni/builds/23306#01a29d36-674b-49a2-bb9b-85d67e41f17e",
+    "created_at": "2026-12-22T10:05:17.994Z",
+    "sha": "9227dfe1817a2d5697cce694c63f78c0cffa3dcc",
+    "device": "vllm=0.35.0 commit=4cc0dd4cb95e7cbe783e2532778520cfda95b914 torch=2.14.0+cu132 cuda=13.2 cudnn=92501 device=NVIDIA H100 80GB HBM3",
+    "server": "/usr/bin/python -m vllm_omni.entrypoints.cli.main serve Qwen/Qwen-Image-2.1-Turbo --host 127.0.0.1 --port 8090 --omni --max-num-seqs 1 --no-enable-cuda-graph-decode --vae-fast-path channels_last --diffusion-attention-backend FLASH_ATTN --stage-init-timeout 600 --init-timeout 900",
+    "exit_status": 0,
+    "metrics": {
+      "t2i1": {
+        "rps": 0.983783512816237,
+        "ms": 1011.213978601154,
+        "mean_peak_memory_mb": 33538.8
+      },
+      "t2i8": {
+        "rps": 1.0165084256862926,
+        "ms": 7692.019026246271,
+        "mean_peak_memory_mb": 33542.0
+      },
+      "edit1": {
+        "rps": 0.7402364658300667,
+        "ms": 1343.29555319855,
+        "mean_peak_memory_mb": 34512.0
+      },
+      "edit8": {
+        "rps": 0.7710795892461567,
+        "ms": 10139.069430792006,
+        "mean_peak_memory_mb": 34512.0
+      }
+    }
+  },
+  "12.24": {
+    "build": 23447,
+    "job": "01a2a25c-780f-44d1-99cf-7956332f4674",
+    "url": "https://buildkite.com/vllm/vllm-omni/builds/23447#01a2a25c-780f-44d1-99cf-7956332f4674",
+    "created_at": "2026-12-23T10:04:58.723Z",
+    "sha": "a8c368c6d23c96393696b5ff41fb615636ac16be",
+    "device": "vllm=0.35.0 commit=4cc0dd4cb95e7cbe783e2532778520cfda95b914 torch=2.14.0+cu132 cuda=13.2 cudnn=92501 device=NVIDIA H100 80GB HBM3",
+    "server": "/usr/bin/python -m vllm_omni.entrypoints.cli.main serve Qwen/Qwen-Image-2.1-Turbo --host 127.0.0.1 --port 8090 --omni --max-num-seqs 1 --no-enable-cuda-graph-decode --vae-fast-path channels_last --diffusion-attention-backend FLASH_ATTN --stage-init-timeout 600 --init-timeout 900",
+    "exit_status": 0,
+    "metrics": {
+      "t2i1": {
+        "rps": 0.8041915969222704,
+        "ms": 1237.6881240750663,
+        "mean_peak_memory_mb": 33734.8
+      },
+      "t2i8": {
+        "rps": 0.860122790851221,
+        "ms": 9088.839275822102,
+        "mean_peak_memory_mb": 33738.0
+      },
+      "edit1": {
+        "rps": 0.6341932789899433,
+        "ms": 1569.97682438232,
+        "mean_peak_memory_mb": 35290.0
+      },
+      "edit8": {
+        "rps": 0.6817409831397524,
+        "ms": 11472.30574649002,
+        "mean_peak_memory_mb": 35290.0
+      }
+    }
+  },
+  "12.25": {
+    "build": 23591,
+    "job": "01a2a782-6b94-4990-b5ae-d8e50fce7ecf",
+    "url": "https://buildkite.com/vllm/vllm-omni/builds/23591#01a2a782-6b94-4990-b5ae-d8e50fce7ecf",
+    "created_at": "2026-12-24T10:04:31.984Z",
+    "sha": "ebbdef53946f64ec1dbcdb7f1b9350af9a04aab1",
+    "device": "vllm=0.35.0 commit=4cc0dd4cb95e7cbe783e2532778520cfda95b914 torch=2.14.0+cu132 cuda=13.2 cudnn=92501 device=NVIDIA H100 80GB HBM3",
+    "server": "/usr/bin/python -m vllm_omni.entrypoints.cli.main serve Qwen/Qwen-Image-2.1-Turbo --host 127.0.0.1 --port 8090 --omni --max-num-seqs 1 --no-enable-cuda-graph-decode --vae-fast-path channels_last --diffusion-attention-backend FLASH_ATTN --stage-init-timeout 600 --init-timeout 900",
+    "exit_status": 0,
+    "metrics": {
+      "t2i1": {
+        "rps": 0.803053378325554,
+        "ms": 1236.6591540514491,
+        "mean_peak_memory_mb": 33734.8
+      },
+      "t2i8": {
+        "rps": 0.8679425327112484,
+        "ms": 9011.196449334966,
+        "mean_peak_memory_mb": 33738.0
+      },
+      "edit1": {
+        "rps": 0.6358089963927199,
+        "ms": 1562.0875729364343,
+        "mean_peak_memory_mb": 35290.0
+      },
+      "edit8": {
+        "rps": 0.6893149076460507,
+        "ms": 11345.277294186235,
+        "mean_peak_memory_mb": 35290.0
+      }
+    }
+  }
+}

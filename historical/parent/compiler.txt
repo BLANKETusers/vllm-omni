@@ -1,0 +1,16 @@
+(DiffusionWorker_SP2 pid=967336) INFO 12-24 16:14:50 [selector.py:93] Resolved diffusion attention backend 'FLASH_ATTN' for role='self' via platform default
+(DiffusionWorker_SP0 pid=967334) INFO 12-24 16:14:50 [selector.py:93] Resolved diffusion attention backend 'FLASH_ATTN' for role='self' via platform default
+(DiffusionWorker_SP3 pid=967337) INFO 12-24 16:14:50 [selector.py:93] Resolved diffusion attention backend 'FLASH_ATTN' for role='self' via platform default
+(DiffusionWorker_SP1 pid=967335) INFO 12-24 16:14:50 [selector.py:93] Resolved diffusion attention backend 'FLASH_ATTN' for role='self' via platform default
+(DiffusionWorker_SP1 pid=967335) INFO 12-24 16:14:56 [compile.py:103] Regional compilation applied to 32 module(s) for repeated blocks ['QwenImage21TransformerBlock'].
+(DiffusionWorker_SP3 pid=967337) INFO 12-24 16:14:57 [compile.py:103] Regional compilation applied to 32 module(s) for repeated blocks ['QwenImage21TransformerBlock'].
+(DiffusionWorker_SP0 pid=967334) INFO 12-24 16:14:57 [compile.py:103] Regional compilation applied to 32 module(s) for repeated blocks ['QwenImage21TransformerBlock'].
+(DiffusionWorker_SP2 pid=967336) INFO 12-24 16:14:57 [compile.py:103] Regional compilation applied to 32 module(s) for repeated blocks ['QwenImage21TransformerBlock'].
+[rank2]:W1224 16:15:22.114000 967336 <user>/.local/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:2008] [0/8] torch._dynamo hit config.recompile_limit (8)
+[rank2]:W1224 16:15:22.114000 967336 <user>/.local/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:2008] [0/8]    last reason: 0/7: self._layer_index == 7
+[rank1]:W1224 16:15:22.151000 967335 <user>/.local/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:2008] [0/8] torch._dynamo hit config.recompile_limit (8)
+[rank1]:W1224 16:15:22.151000 967335 <user>/.local/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:2008] [0/8]    last reason: 0/7: self._layer_index == 7
+[rank0]:W1224 16:15:22.291000 967334 <user>/.local/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:2008] [0/8] torch._dynamo hit config.recompile_limit (8)
+[rank0]:W1224 16:15:22.291000 967334 <user>/.local/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:2008] [0/8]    last reason: 0/7: self._layer_index == 7
+[rank3]:W1224 16:15:22.382000 967337 <user>/.local/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:2008] [0/8] torch._dynamo hit config.recompile_limit (8)
+[rank3]:W1224 16:15:22.382000 967337 <user>/.local/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py:2008] [0/8]    last reason: 0/7: self._layer_index == 7

@@ -1,0 +1,2 @@
+(DiffusionWorker pid=3738035) INFO 12-25 13:54:43 [selector.py:93] Resolved diffusion attention backend 'FLASH_ATTN' for role='self' via attention_config.default
+(DiffusionWorker pid=3738035) INFO 12-25 13:54:54 [compile.py:103] Regional compilation applied to 32 module(s) for repeated blocks ['QwenImage21TransformerBlock'].

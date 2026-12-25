@@ -1,0 +1,6 @@
+................model <experiment>/src/vllm_omni/diffusion/models/qwen_image_21/qwen_image_21_transformer.py
+RESULT 0 prefill compiled_graph_calls 32 blocks 32 unique_graphs 1 breaks 0 sha256 a5aea68719ac0086b40878a7751cfba563e2186a3afc3827eb9cfcd75812ee12
+RESULT 0 decode compiled_graph_calls 608 blocks 608 unique_graphs 2 breaks 0 sha256 f494a6f72aaaa80afc0a8482ac2b2712e46a4cca7764e234865f710f56673145
+RESULT 1 prefill compiled_graph_calls 32 blocks 32 unique_graphs 2 breaks 0 sha256 a5aea68719ac0086b40878a7751cfba563e2186a3afc3827eb9cfcd75812ee12
+RESULT 1 decode compiled_graph_calls 608 blocks 608 unique_graphs 2 breaks 0 sha256 f494a6f72aaaa80afc0a8482ac2b2712e46a4cca7764e234865f710f56673145
+25 passed, 21 warnings in 50.82s
