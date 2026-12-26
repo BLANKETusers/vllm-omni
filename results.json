@@ -1,0 +1,151 @@
+{
+  "model": "Qwen/Qwen-Image-Layered",
+  "revision": "8f0ca708dfff6ba1dd5f2d85d78f8c108a040bcf",
+  "base": "1c0a2708e9bf6bc799b9c22d365d7035acaa8f44",
+  "fix": "384154da3a1cca5f107dfb782264552d7530c719",
+  "gpu": "NVIDIA L20X, driver 570.133.20",
+  "settings": {
+    "prompt": "decompose into layers",
+    "size": "auto",
+    "response_format": "b64_json",
+    "negative_prompt": " ",
+    "num_inference_steps": 2,
+    "true_cfg_scale": 4,
+    "seed": 777,
+    "layers": 3,
+    "resolution": 640
+  },
+  "runs": [
+    {
+      "tag": "base",
+      "n": 1,
+      "http_status": 200,
+      "images": [
+        {
+          "path": "base-n1/output-1-layer-1.png",
+          "rgba_sha256": "7120532faf6c85d57df3ffcc9bafcaf555011b8175f4752acbad07acac71f83c"
+        },
+        {
+          "path": "base-n1/output-1-layer-2.png",
+          "rgba_sha256": "caf50a9fa038da6416ac20df271e1eee6a0efdcb084513719dba3af8a4d0151c"
+        },
+        {
+          "path": "base-n1/output-1-layer-3.png",
+          "rgba_sha256": "5564ba34dc78d48e9ee5b21453b30b5feb576cf116f931be1dd545f3f313bd9f"
+        }
+      ]
+    },
+    {
+      "tag": "base",
+      "n": 2,
+      "http_status": 500,
+      "images": [],
+      "response": {
+        "error": {
+          "message": "Image edit failed: view size is not compatible with input tensor's size and stride (at least one dimension spans across two contiguous subspaces). Use .reshape(...) instead.",
+          "type": "Internal Server Error",
+          "param": null,
+          "code": 500
+        }
+      }
+    },
+    {
+      "tag": "fix",
+      "n": 1,
+      "http_status": 200,
+      "images": [
+        {
+          "path": "fix-n1/output-1-layer-1.png",
+          "rgba_sha256": "7120532faf6c85d57df3ffcc9bafcaf555011b8175f4752acbad07acac71f83c"
+        },
+        {
+          "path": "fix-n1/output-1-layer-2.png",
+          "rgba_sha256": "caf50a9fa038da6416ac20df271e1eee6a0efdcb084513719dba3af8a4d0151c"
+        },
+        {
+          "path": "fix-n1/output-1-layer-3.png",
+          "rgba_sha256": "5564ba34dc78d48e9ee5b21453b30b5feb576cf116f931be1dd545f3f313bd9f"
+        }
+      ]
+    },
+    {
+      "tag": "fix",
+      "n": 2,
+      "http_status": 200,
+      "images": [
+        {
+          "path": "fix-n2/output-1-layer-1.png",
+          "rgba_sha256": "8c424626fae96d0b360d05bf33d8c63d12309bc3295bd854b0134f0925b3b077"
+        },
+        {
+          "path": "fix-n2/output-1-layer-2.png",
+          "rgba_sha256": "fd630203a43ef16b2165ccbbe3fd0e6d0c14ded29ce67eb40c36a2be61180271"
+        },
+        {
+          "path": "fix-n2/output-1-layer-3.png",
+          "rgba_sha256": "34d689572bfc5fb1459c51c55d049b03c6672ad5e8b840d1d87c10c4043e43cf"
+        },
+        {
+          "path": "fix-n2/output-2-layer-1.png",
+          "rgba_sha256": "155b8f627ca6a5bc46634b52c6286026572f6cebe6d8418df3102cbc8d6d6ae2"
+        },
+        {
+          "path": "fix-n2/output-2-layer-2.png",
+          "rgba_sha256": "e9477ecfbea82c20f21ce3c9ebc1fc5375fc3d04d60d2bde43c793c6eca2df2c"
+        },
+        {
+          "path": "fix-n2/output-2-layer-3.png",
+          "rgba_sha256": "a60baf47923011ea6c66d1bdf017b2dce0726f116871dde5c76cb6d53908e9b9"
+        }
+      ]
+    },
+    {
+      "tag": "fix",
+      "n": 3,
+      "http_status": 200,
+      "images": [
+        {
+          "path": "fix-n3/output-1-layer-1.png",
+          "rgba_sha256": "3aae3189b71a0e35a9d9511aa3e4b51059c80c35c5f07e3e63dc0b8aaa15edef"
+        },
+        {
+          "path": "fix-n3/output-1-layer-2.png",
+          "rgba_sha256": "94cad210dcf9219df2d809c52c6e01be0c18d043884a24863715c3b4299ccb79"
+        },
+        {
+          "path": "fix-n3/output-1-layer-3.png",
+          "rgba_sha256": "c556838cead62920c32fb8c67acf42369e65167335a1bb5b4fb9518281ef2c1c"
+        },
+        {
+          "path": "fix-n3/output-2-layer-1.png",
+          "rgba_sha256": "a6ef924810a69555143d6ad78523df1ba9e239ddfe1213163bd800758e4aae86"
+        },
+        {
+          "path": "fix-n3/output-2-layer-2.png",
+          "rgba_sha256": "d4f8b2d73837684448b8c4373501c5370bdb507efa74bff1de6e2b53477baf79"
+        },
+        {
+          "path": "fix-n3/output-2-layer-3.png",
+          "rgba_sha256": "3439b0874c8ff641715a579e24581a34ea7164d0588ab1b36ae3447116bdb20c"
+        },
+        {
+          "path": "fix-n3/output-3-layer-1.png",
+          "rgba_sha256": "f6212672e3eb89f1a2b2d3fbffc2d538a3680de8da7f5ffb4ab6ac31fd63293d"
+        },
+        {
+          "path": "fix-n3/output-3-layer-2.png",
+          "rgba_sha256": "45ec4b7fed63a22d69f1a9dc94e1b8c2ffe87a4cb4ab8b0ba58e8137ccd053cf"
+        },
+        {
+          "path": "fix-n3/output-3-layer-3.png",
+          "rgba_sha256": "917c1f8842be9106f441a68281154ec80a891fa5c8d4a3cbc7273dcd9b263aec"
+        }
+      ]
+    }
+  ],
+  "n1_max_abs_rgba_delta_by_layer": [
+    0,
+    0,
+    0
+  ]
+}
