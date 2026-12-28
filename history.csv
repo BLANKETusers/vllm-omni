@@ -1,0 +1,6 @@
+phase,source_commit,samples,total_ms,post_ms,encode_ms,identical_output_bytes
+parent1,f2d9eb163023ab55a7f4cf6e49b024b4f764edf1,10,37.993,28.867,7.456,True
+merged1,dba05c3517e77b1d3ec85a484ef5286834f8a600,10,280.242,192.268,86.267,True
+parent2,f2d9eb163023ab55a7f4cf6e49b024b4f764edf1,10,39.429,30.522,7.202,True
+merged2,dba05c3517e77b1d3ec85a484ef5286834f8a600,10,274.922,194.533,78.663,True
+parent3,f2d9eb163023ab55a7f4cf6e49b024b4f764edf1,10,39.474,30.294,7.477,True
