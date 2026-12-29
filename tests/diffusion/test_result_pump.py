@@ -3,15 +3,22 @@
 """Unit tests for MultiprocDiffusionExecutor async result pump and wait_output_ready."""
 
 import concurrent.futures
+import contextlib
+import multiprocessing as mp
 import queue
 import threading
 import time
 from collections import OrderedDict
+from collections.abc import Callable, Iterator
+from multiprocessing.connection import Connection
 from types import SimpleNamespace
+from typing import Any, cast
 from unittest.mock import MagicMock
 
 import pytest
 import torch
+import zmq
+from vllm.distributed.device_communicators.shm_broadcast import MessageQueue
 
 import vllm_omni.diffusion.executor.multiproc_executor as executor_module
 from vllm_omni.diffusion.data import AsyncDiffusionOutput, AsyncOutputKind, DiffusionOutput
@@ -1144,3 +1151,550 @@ def test_result_pump_closed_chunk_ready_reclaims_shm(mocker):
     unpack.assert_called_once_with(output)
     assert seen == []
     assert executor._completed_outputs == {}
+
+
+def _recv_connection_value(
+    connection: Connection,
+    label: str,
+    timeout_s: float = 30.0,
+) -> Any:
+    """Receive one object from a pipe connection with a bounded timeout."""
+    assert connection.poll(timeout_s), f"timed out waiting for {label}"
+    return connection.recv()
+
+
+def _expect_connection_message(
+    connection: Connection,
+    expected: str,
+    timeout_s: float = 30.0,
+) -> None:
+    """Assert the expected handshake token arrives before the timeout."""
+    assert _recv_connection_value(connection, expected, timeout_s) == expected
+
+
+def _wait_queue_ready(mq: MessageQueue, timeout_s: float = 30.0) -> None:
+    """Complete the MessageQueue local-socket handshake with a bounded timeout."""
+    local_socket = getattr(mq, "local_socket", None)
+    if local_socket is not None:
+        local_socket.setsockopt(zmq.RCVTIMEO, int(timeout_s * 1000))
+    try:
+        mq.wait_until_ready()
+    finally:
+        if local_socket is not None:
+            local_socket.setsockopt(zmq.RCVTIMEO, -1)
+
+
+def _result_mq_max_chunk_bytes(result_mq: MessageQueue) -> int:
+    """Return the configured inline chunk limit of a local MessageQueue."""
+    if hasattr(result_mq, "max_chunk_bytes"):
+        return int(result_mq.max_chunk_bytes)
+    assert result_mq.buffer is not None
+    return int(result_mq.buffer.max_chunk_bytes)
+
+
+def _make_payload_signatures(tag: str) -> tuple[bytes, bytes]:
+    """Build fixed-width head and tail marker bytes for overflow payload checks."""
+    head = tag.encode("ascii").ljust(32, b":")[:32]
+    return head, head[::-1]
+
+
+def _build_overflow_bytes(payload_buf: bytearray, tag: str) -> bytes:
+    """Stamp unique head and tail markers into a reused buffer and snapshot bytes."""
+    head, tail = _make_payload_signatures(tag)
+    payload_buf[: len(head)] = head
+    payload_buf[-len(tail) :] = tail
+    return bytes(payload_buf)
+
+
+def _cpu_gil_load(stop_event: threading.Event) -> None:
+    """Generate steady Python CPU and GIL contention until stopped."""
+    sample = b"diffusion-result-pump-gil-load" * 32
+    while not stop_event.is_set():
+        sum(i * i for i in range(2000))
+        sample.hex()
+        time.sleep(0.0005)
+
+
+def _paired_async_output_writer(
+    connection: Connection,
+    gaps_s: list[float],
+    inter_pair_s: float,
+) -> None:
+    """Send back-to-back COMPUTE_DONE and OUTPUT_READY pairs over a real MessageQueue."""
+    result_mq = MessageQueue(n_reader=1, n_local_reader=1, local_reader_ranks=[0])
+    try:
+        connection.send(result_mq.export_handle())
+        _expect_connection_message(connection, "reader-connected")
+        _wait_queue_ready(result_mq)
+        _expect_connection_message(connection, "reader-ready")
+        result_mq.enqueue(AsyncDiffusionOutput(kind=AsyncOutputKind.RPC_RESULT, rpc_id="warmup"))
+        _expect_connection_message(connection, "warmup-done")
+        for idx, gap_s in enumerate(gaps_s):
+            time.sleep(inter_pair_s)
+            result_mq.enqueue(
+                AsyncDiffusionOutput(
+                    kind=AsyncOutputKind.COMPUTE_DONE,
+                    rpc_id=f"rpc-{idx}",
+                    async_output_id=f"out-{idx}",
+                )
+            )
+            time.sleep(gap_s)
+            result_mq.enqueue(
+                AsyncDiffusionOutput(
+                    kind=AsyncOutputKind.OUTPUT_READY,
+                    async_output_id=f"out-{idx}",
+                    output=DiffusionOutput(output=f"payload-{idx}"),
+                )
+            )
+            _expect_connection_message(connection, f"pair-done-{idx}")
+        with contextlib.suppress(BrokenPipeError, EOFError, OSError):
+            _expect_connection_message(connection, "shutdown")
+    finally:
+        result_mq.shutdown()
+        connection.close()
+
+
+def _overflow_chunk_burst_writer(connection: Connection, num_rounds: int) -> None:
+    """Send overflow CHUNK_READY and OUTPUT_READY bursts over a default MessageQueue."""
+    result_mq = MessageQueue(n_reader=1, n_local_reader=1, local_reader_ranks=[0])
+    try:
+        max_chunk_bytes = _result_mq_max_chunk_bytes(result_mq)
+        payload_size = max_chunk_bytes + 1024 * 1024
+        connection.send(result_mq.export_handle())
+        _expect_connection_message(connection, "reader-connected")
+        _wait_queue_ready(result_mq)
+        connection.send((max_chunk_bytes, payload_size))
+        _expect_connection_message(connection, "reader-ready")
+        result_mq.enqueue(AsyncDiffusionOutput(kind=AsyncOutputKind.RPC_RESULT, rpc_id="warmup"))
+        _expect_connection_message(connection, "warmup-done")
+        payload_buf = bytearray(b"\x5a") * payload_size
+        chunk_gaps_s = (0.001, 0.002, 0.003)
+        for round_idx in range(num_rounds):
+            time.sleep(0.02)
+            req_id = f"overflow-req-{round_idx}"
+            final_id = f"overflow-out-{round_idx}"
+            result_mq.enqueue(
+                AsyncDiffusionOutput(
+                    kind=AsyncOutputKind.COMPUTE_DONE,
+                    rpc_id=f"overflow-rpc-{round_idx}",
+                    async_output_id=final_id,
+                )
+            )
+            for chunk_idx in range(2):
+                time.sleep(chunk_gaps_s[chunk_idx])
+                chunk_id = f"overflow-chunk-{round_idx}-{chunk_idx}"
+                chunk_payload = _build_overflow_bytes(payload_buf, f"r{round_idx}-c{chunk_idx}")
+                result_mq.enqueue(
+                    AsyncDiffusionOutput(
+                        kind=AsyncOutputKind.CHUNK_READY,
+                        request_id=req_id,
+                        chunk_index=chunk_idx,
+                        async_output_id=chunk_id,
+                        output=DiffusionOutput(
+                            finished=False,
+                            chunk_index=chunk_idx,
+                            total_chunks=2,
+                            output=chunk_payload,
+                            async_output_id=chunk_id,
+                        ),
+                    )
+                )
+                del chunk_payload
+            time.sleep(chunk_gaps_s[2])
+            final_payload = _build_overflow_bytes(payload_buf, f"r{round_idx}-out")
+            result_mq.enqueue(
+                AsyncDiffusionOutput(
+                    kind=AsyncOutputKind.OUTPUT_READY,
+                    async_output_id=final_id,
+                    output=DiffusionOutput(
+                        finished=True,
+                        output=final_payload,
+                        async_output_id=final_id,
+                    ),
+                )
+            )
+            del final_payload
+            _expect_connection_message(connection, f"round-done-{round_idx}")
+        with contextlib.suppress(BrokenPipeError, EOFError, OSError):
+            _expect_connection_message(connection, "shutdown")
+    finally:
+        result_mq.shutdown()
+        connection.close()
+
+
+def _idle_then_burst_writer(connection: Connection) -> None:
+    """Wait for a post-idle trigger, send one COMPUTE_DONE/OUTPUT_READY pair, then await shutdown."""
+    result_mq = MessageQueue(n_reader=1, n_local_reader=1, local_reader_ranks=[0])
+    try:
+        connection.send(result_mq.export_handle())
+        _expect_connection_message(connection, "reader-connected")
+        _wait_queue_ready(result_mq)
+        _expect_connection_message(connection, "reader-ready")
+        result_mq.enqueue(AsyncDiffusionOutput(kind=AsyncOutputKind.RPC_RESULT, rpc_id="warmup"))
+        _expect_connection_message(connection, "send-burst")
+        result_mq.enqueue(
+            AsyncDiffusionOutput(
+                kind=AsyncOutputKind.COMPUTE_DONE,
+                rpc_id="after-idle",
+                async_output_id="out-after-idle",
+            )
+        )
+        time.sleep(0.002)
+        result_mq.enqueue(
+            AsyncDiffusionOutput(
+                kind=AsyncOutputKind.OUTPUT_READY,
+                async_output_id="out-after-idle",
+                output=DiffusionOutput(output="payload-after-idle"),
+            )
+        )
+        with contextlib.suppress(BrokenPipeError, EOFError, OSError):
+            _expect_connection_message(connection, "shutdown")
+    finally:
+        result_mq.shutdown()
+        connection.close()
+
+
+@contextlib.contextmanager
+def _spawned_result_queue(
+    executor: MultiprocDiffusionExecutor,
+    target: Callable[..., None],
+    args: tuple[object, ...] = (),
+    *,
+    name: str,
+    with_cpu_load: bool = False,
+    handshake_timeout_s: float = 30.0,
+) -> Iterator[tuple[MessageQueue, Connection, threading.Thread]]:
+    """Spawn a real MessageQueue writer, run _result_pump, and perform bounded teardown."""
+    ctx = mp.get_context("spawn")
+    raw_parent_connection, child_connection = ctx.Pipe()
+    parent_connection = cast(Connection, raw_parent_connection)
+    process = ctx.Process(target=target, args=(child_connection, *args), name=name)
+    process.start()
+    child_connection.close()
+    mq: MessageQueue | None = None
+    pump_thread: threading.Thread | None = None
+    stop_load = threading.Event()
+    load_thread: threading.Thread | None = None
+    failed = False
+    try:
+        handle = _recv_connection_value(parent_connection, f"{name} handle", handshake_timeout_s)
+        mq = executor._init_result_queue(handle)
+        assert mq is not None
+        parent_connection.send("reader-connected")
+        _wait_queue_ready(mq, handshake_timeout_s)
+        executor._result_mq = mq
+        executor._result_mqs = [mq]
+        executor._pump_stop.clear()
+        pump_thread = threading.Thread(
+            target=executor._result_pump,
+            args=(mq,),
+            name=f"{name}Pump",
+            daemon=True,
+        )
+        pump_thread.start()
+        spin = getattr(mq, "_spin_condition", None)
+        if spin is not None and hasattr(spin, "busy_loop_s"):
+            deadline = time.monotonic() + 5.0
+            while spin.busy_loop_s != 0.0 and time.monotonic() < deadline:
+                time.sleep(0.005)
+            assert spin.busy_loop_s == 0.0
+        if with_cpu_load:
+            load_thread = threading.Thread(
+                target=_cpu_gil_load,
+                args=(stop_load,),
+                name=f"{name}CpuLoad",
+                daemon=True,
+            )
+            load_thread.start()
+        yield mq, parent_connection, pump_thread
+    except BaseException:
+        failed = True
+        raise
+    finally:
+        stop_load.set()
+        if load_thread is not None:
+            load_thread.join(timeout=2.0)
+        executor._pump_stop.set()
+        if mq is not None and not getattr(mq, "shutting_down", False):
+            with contextlib.suppress(Exception):
+                mq.shutdown()
+        if pump_thread is not None:
+            pump_thread.join(timeout=5.0)
+        with contextlib.suppress(BrokenPipeError, EOFError, OSError):
+            parent_connection.send("shutdown")
+        process.join(timeout=10.0)
+        if process.is_alive():
+            process.terminate()
+            process.join(timeout=5.0)
+        if process.is_alive():
+            process.kill()
+            process.join(timeout=5.0)
+        exitcode = process.exitcode
+        with contextlib.suppress(ValueError, OSError):
+            process.close()
+        parent_connection.close()
+    if not failed:
+        if load_thread is not None:
+            assert not load_thread.is_alive()
+        if pump_thread is not None:
+            assert not pump_thread.is_alive()
+        assert exitcode == 0
+
+
+def _complete_pump_warmup(
+    executor: MultiprocDiffusionExecutor,
+    connection: Connection,
+) -> None:
+    """Verify the real pump thread is actively routing messages before timed assertions."""
+    warmup_future: concurrent.futures.Future[AsyncDiffusionOutput] = concurrent.futures.Future()
+    with executor._futures_lock:
+        executor._rpc_futures["warmup"] = warmup_future
+    connection.send("reader-ready")
+    warmup = warmup_future.result(timeout=5.0)
+    assert warmup.kind == AsyncOutputKind.RPC_RESULT
+    assert warmup.rpc_id == "warmup"
+
+
+def _record_event(lock: threading.Lock, events: list[str], label: str) -> None:
+    """Append a delivery event label under a lock."""
+    with lock:
+        events.append(label)
+
+
+def _make_order_callback(
+    lock: threading.Lock,
+    events: list[str],
+    label: str,
+) -> Callable[[concurrent.futures.Future[Any]], None]:
+    """Create a Future done-callback that appends a delivery label under a lock."""
+
+    def _callback(_fut: concurrent.futures.Future[Any]) -> None:
+        _record_event(lock, events, label)
+
+    return _callback
+
+
+def _register_overflow_round_futures(
+    executor: MultiprocDiffusionExecutor,
+    round_idx: int,
+    order_lock: threading.Lock,
+    delivery_order: list[str],
+) -> tuple[
+    concurrent.futures.Future[AsyncDiffusionOutput],
+    list[concurrent.futures.Future[DiffusionOutput]],
+    concurrent.futures.Future[DiffusionOutput],
+]:
+    """Register RPC, chunk, and final output futures for one overflow burst round."""
+    rpc_id = f"overflow-rpc-{round_idx}"
+    final_id = f"overflow-out-{round_idx}"
+    chunk_ids = [f"overflow-chunk-{round_idx}-{chunk_idx}" for chunk_idx in range(2)]
+
+    rpc_future: concurrent.futures.Future[AsyncDiffusionOutput] = concurrent.futures.Future()
+    rpc_future.add_done_callback(_make_order_callback(order_lock, delivery_order, f"compute-{round_idx}"))
+    with executor._futures_lock:
+        executor._rpc_futures[rpc_id] = rpc_future
+    chunk_futures = [executor.wait_output_ready(cid) for cid in chunk_ids]
+    output_future = executor.wait_output_ready(final_id)
+    output_future.add_done_callback(_make_order_callback(order_lock, delivery_order, f"output-{round_idx}"))
+    return rpc_future, chunk_futures, output_future
+
+
+class TestResultPumpRealMessageQueue:
+    """Real vLLM MessageQueue regression tests against MultiprocDiffusionExecutor._result_pump."""
+
+    def test_real_mq_paired_compute_done_and_output_ready_under_load(self) -> None:
+        """Back-to-back COMPUTE_DONE/OUTPUT_READY pairs across 5 ms/10 ms boundaries stay fast under GIL load."""
+        executor = _make_executor()
+        gaps_s = [0.0005, 0.001, 0.002, 0.005, 0.015, 0.025] * 2
+        inter_pair_s = 0.02
+        order_lock = threading.Lock()
+        delivery_order: list[str] = []
+
+        with _spawned_result_queue(
+            executor,
+            _paired_async_output_writer,
+            args=(gaps_s, inter_pair_s),
+            name="PairedAsyncOutputWriter",
+            with_cpu_load=True,
+        ) as (_mq, connection, _pump_thread):
+            _complete_pump_warmup(executor, connection)
+            rpc_futures: list[concurrent.futures.Future[AsyncDiffusionOutput]] = []
+            output_futures: list[concurrent.futures.Future[DiffusionOutput]] = []
+            for idx in range(len(gaps_s)):
+                rpc_future: concurrent.futures.Future[AsyncDiffusionOutput] = concurrent.futures.Future()
+                rpc_future.add_done_callback(_make_order_callback(order_lock, delivery_order, f"compute-{idx}"))
+                with executor._futures_lock:
+                    executor._rpc_futures[f"rpc-{idx}"] = rpc_future
+                output_future = executor.wait_output_ready(f"out-{idx}")
+                output_future.add_done_callback(_make_order_callback(order_lock, delivery_order, f"output-{idx}"))
+                rpc_futures.append(rpc_future)
+                output_futures.append(output_future)
+
+            connection.send("warmup-done")
+            expected_order: list[str] = []
+            for idx in range(len(gaps_s)):
+                started = time.monotonic()
+                compute_done = rpc_futures[idx].result(timeout=1.0)
+                assert time.monotonic() - started < 0.5
+                assert compute_done.kind == AsyncOutputKind.COMPUTE_DONE
+                assert compute_done.rpc_id == f"rpc-{idx}"
+                assert compute_done.async_output_id == f"out-{idx}"
+
+                started = time.monotonic()
+                output = output_futures[idx].result(timeout=1.0)
+                assert time.monotonic() - started < 0.5
+                assert isinstance(output, DiffusionOutput)
+                assert output.output == f"payload-{idx}"
+
+                expected_order.extend((f"compute-{idx}", f"output-{idx}"))
+                with order_lock:
+                    assert delivery_order == expected_order
+                connection.send(f"pair-done-{idx}")
+
+    def test_real_mq_overflow_chunk_ready_and_output_ready_burst_under_load(self) -> None:
+        """Default-sized MessageQueue overflow payloads for CHUNK_READY and OUTPUT_READY deliver in order under load."""
+        executor = _make_executor()
+        num_rounds = 3
+        order_lock = threading.Lock()
+        delivery_order: list[str] = []
+        chunk_events: queue.Queue[tuple[str, int, str | None, str | None, int, bytes, bytes]] = queue.Queue()
+
+        def _on_chunk_ready(
+            request_id: str,
+            chunk_index: int,
+            output: DiffusionOutput | None,
+            error: str | None,
+        ) -> None:
+            payload = output.output if output is not None else None
+            assert isinstance(payload, bytes)
+            head = payload[:32]
+            tail = payload[-32:]
+            async_output_id = output.async_output_id if output is not None else None
+            _record_event(order_lock, delivery_order, f"chunk-{request_id}-{chunk_index}")
+            chunk_events.put((request_id, chunk_index, async_output_id, error, len(payload), head, tail))
+
+        executor.register_chunk_ready_handler(_on_chunk_ready)
+
+        with _spawned_result_queue(
+            executor,
+            _overflow_chunk_burst_writer,
+            args=(num_rounds,),
+            name="OverflowChunkBurstWriter",
+            with_cpu_load=True,
+        ) as (_mq, connection, _pump_thread):
+            max_chunk_bytes, payload_size = cast(
+                tuple[int, int],
+                _recv_connection_value(connection, "overflow payload metadata"),
+            )
+            assert max_chunk_bytes >= 1024 * 1024
+            assert payload_size == max_chunk_bytes + 1024 * 1024
+            _complete_pump_warmup(executor, connection)
+            next_round = _register_overflow_round_futures(executor, 0, order_lock, delivery_order)
+            connection.send("warmup-done")
+
+            for round_idx in range(num_rounds):
+                req_id = f"overflow-req-{round_idx}"
+                rpc_id = f"overflow-rpc-{round_idx}"
+                final_id = f"overflow-out-{round_idx}"
+                chunk_ids = [f"overflow-chunk-{round_idx}-{chunk_idx}" for chunk_idx in range(2)]
+                rpc_future, chunk_futures, output_future = next_round
+
+                started = time.monotonic()
+                compute_done = rpc_future.result(timeout=1.0)
+                assert time.monotonic() - started < 0.5
+                assert compute_done.kind == AsyncOutputKind.COMPUTE_DONE
+                assert compute_done.rpc_id == rpc_id
+                assert compute_done.async_output_id == final_id
+
+                for chunk_idx in range(2):
+                    expected_head, expected_tail = _make_payload_signatures(f"r{round_idx}-c{chunk_idx}")
+                    started = time.monotonic()
+                    seen_req, seen_idx, seen_aid, seen_err, seen_len, seen_head, seen_tail = chunk_events.get(
+                        timeout=1.0
+                    )
+                    assert time.monotonic() - started < 0.5
+                    assert seen_req == req_id
+                    assert seen_idx == chunk_idx
+                    assert seen_aid == chunk_ids[chunk_idx]
+                    assert seen_err is None
+                    assert seen_len == payload_size
+                    assert seen_head == expected_head
+                    assert seen_tail == expected_tail
+
+                    chunk_output = chunk_futures[chunk_idx].result(timeout=0.5)
+                    assert isinstance(chunk_output, DiffusionOutput)
+                    assert isinstance(chunk_output.output, bytes)
+                    assert len(chunk_output.output) == payload_size
+                    assert chunk_output.output[:32] == expected_head
+                    assert chunk_output.output[-32:] == expected_tail
+                    del chunk_output
+
+                expected_head, expected_tail = _make_payload_signatures(f"r{round_idx}-out")
+                started = time.monotonic()
+                final_output = output_future.result(timeout=1.0)
+                assert time.monotonic() - started < 0.5
+                assert isinstance(final_output, DiffusionOutput)
+                assert isinstance(final_output.output, bytes)
+                assert len(final_output.output) == payload_size
+                assert final_output.output[:32] == expected_head
+                assert final_output.output[-32:] == expected_tail
+                del final_output
+                del rpc_future, chunk_futures, output_future
+
+                with order_lock:
+                    round_events = delivery_order[-4:]
+                assert round_events == [
+                    f"compute-{round_idx}",
+                    f"chunk-{req_id}-0",
+                    f"chunk-{req_id}-1",
+                    f"output-{round_idx}",
+                ]
+                if round_idx + 1 < num_rounds:
+                    next_round = _register_overflow_round_futures(executor, round_idx + 1, order_lock, delivery_order)
+                connection.send(f"round-done-{round_idx}")
+
+    def test_real_mq_long_idle_then_burst_and_idle_shutdown_wakeup(self) -> None:
+        """Pump delivers promptly after crossing the 1 s idle timeout and exits promptly on shutdown."""
+        executor = _make_executor()
+        order_lock = threading.Lock()
+        delivery_order: list[str] = []
+
+        with _spawned_result_queue(
+            executor,
+            _idle_then_burst_writer,
+            name="IdleThenBurstWriter",
+        ) as (mq, connection, pump_thread):
+            _complete_pump_warmup(executor, connection)
+            time.sleep(1.15)
+
+            rpc_future: concurrent.futures.Future[AsyncDiffusionOutput] = concurrent.futures.Future()
+            rpc_future.add_done_callback(_make_order_callback(order_lock, delivery_order, "compute"))
+            with executor._futures_lock:
+                executor._rpc_futures["after-idle"] = rpc_future
+            output_future = executor.wait_output_ready("out-after-idle")
+            output_future.add_done_callback(_make_order_callback(order_lock, delivery_order, "output"))
+
+            connection.send("send-burst")
+            started = time.monotonic()
+            compute_done = rpc_future.result(timeout=1.0)
+            assert time.monotonic() - started < 0.5
+            assert compute_done.kind == AsyncOutputKind.COMPUTE_DONE
+            assert compute_done.rpc_id == "after-idle"
+            assert compute_done.async_output_id == "out-after-idle"
+
+            started = time.monotonic()
+            output = output_future.result(timeout=1.0)
+            assert time.monotonic() - started < 0.5
+            assert isinstance(output, DiffusionOutput)
+            assert output.output == "payload-after-idle"
+            with order_lock:
+                assert delivery_order == ["compute", "output"]
+
+            time.sleep(0.05)
+            assert pump_thread.is_alive()
+            shutdown_started = time.monotonic()
+            executor._pump_stop.set()
+            mq.shutdown()
+            pump_thread.join(timeout=1.0)
+            assert not pump_thread.is_alive()
+            assert time.monotonic() - shutdown_started < 0.5
