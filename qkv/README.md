@@ -94,7 +94,7 @@ python "$EVIDENCE/summarize.py"
 
 The row-broadcast inputs match dense selection exactly. The output of a compiled block can still differ. On the proposed revision a separate full-graph CUDA probe used the repository test's TP stub and Torch SDPA fixture, synthetic weights, batch 1, 4,096 target tokens, 16 prefix tokens and 32 heads of width 128. It checked that cached K/V were unchanged and compared the block output for four single-row tensors with dense contiguous copies.
 
-The [strict equality probe](probe_block_exact.py) **failed** at zero tolerance on 1,694,757 of 16,777,216 output elements (10.1%). The maximum absolute difference was 0.03125. This is a diagnostic of two layouts on one revision. It is separate from the QKV comparison and the seeded image pairs. There is no matched row-only result for this synthetic probe. The full-model image comparisons above use the two revisions directly.
+The [strict equality probe](probe_block_exact.py) **failed** at zero tolerance on 1,694,757 of 16,777,216 output elements (10.1%). The maximum absolute difference was 0.03125. This is a diagnostic of two layouts on one revision. It is separate from the QKV comparison and the seeded image pairs. The [matched probe](block_results.json) on row-only and fused QKV produced identical SHA-256 hashes across revisions for each layout. The dense and broadcast layouts had different hashes within each revision. Both revisions gave the same relative L2 difference of 0.001133. This layout difference was already present before QKV fusion.
 
 Run explicitly from the appropriate Omni checkout. EVIDENCE points at this directory. The last command deliberately tests the stricter hypothesis of bitwise identity and is expected to fail on the measured setup.
 
@@ -103,6 +103,28 @@ python -m pytest -q "$EVIDENCE/../test_graph_fallback.py"
 python -m pytest -q -s "$EVIDENCE/block_diagnostics.py"
 python -m pytest -q "$EVIDENCE/probe_block_exact.py"
 ```
+
+## Regional decode regression
+
+The [test-only follow-up](https://github.com/BLANKETusers/vllm-omni/commit/529e53ed0b5ee604f54c4cf815de7fbc79b0b8ff) compares the output of one regionally compiled block on cached decode with the forced-eager output before the final projection. We used the same small seeded fixture (4 target tokens, 2 heads of width 8) for both modes. The model test ran on a single L20X. Run from the test-only revision with EVIDENCE pointing to this directory.
+
+```bash
+python -m pytest -q tests/diffusion/models/qwen_image_21/test_block_kv_cache_recompile.py::test_compiled_cuda_decode_matches_eager --run-level core_model
+python -m pytest -q -s "$EVIDENCE/measure_decode.py" "$EVIDENCE/controls.py"
+```
+
+The weight standard deviation of 0.05 in the original fixture made a missing second gate difficult to detect after BF16 rounding. The new test uses 0.2 for both models and compares outputs with rtol and atol of 0.01. Both modes passed six modulation rows into prefill. At decode forced eager passed four rows and regional compilation passed one. Across the 64 output elements the measured maximum absolute error was 0.005859375 and relative L2 error was 0.005047. The eager outputs for dense and broadcast matched exactly. The [measurement script](measure_decode.py) prints row shapes and pairwise errors in the order dense, broadcast, compiled.
+
+The [negative controls](controls.py) bypass one modulation component at a time on the compiled decode path. Each run caused the regression assertion to fail as expected.
+
+| Bypassed component | Elements outside tolerance (of 64) | Maximum absolute error |
+| --- | ---: | ---: |
+| Attention scale set to 1 | 11 | 0.021484375 |
+| Attention gate set to 0 | 47 | 0.119140625 |
+| MLP scale set to 1 | 32 | 0.08251953125 |
+| MLP gate set to 0 | 46 | 0.390625 |
+
+This test and the large synthetic layout comparison above use different input sizes and references. No serving or checkpoint code changed in the follow-up.
 
 ## Checkpoint identity
 
