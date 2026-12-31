@@ -20,5 +20,8 @@ for concurrency in 1 8; do
         --max-concurrency "$concurrency" --num-prompts "$n" --request-rate inf --num-warmups 8 \
         --save-result --result-dir "$dest" --result-filename bench.json
 done
+if [[ "${4:-}" == --bench-only ]]; then
+    exit 0
+fi
 python "$here/prompts.py" "$model" "$port" "$out"
 python "$here/extra.py" "$model" "$port" "$out"
